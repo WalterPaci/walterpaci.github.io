@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informativa privacy — ManeggioApp</title>
+  <meta name="description" content="Come ManeggioApp accede, utilizza, conserva e condivide i dati, inclusi quelli di Google Calendar. Revoca dell’accesso e cancellazione.">
+  <link rel="canonical" href="https://walterpaci.github.io/maneggioapp/privacy.html"><link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23006b64'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-size='23' font-weight='bold' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header><a class="brand" href="./">ManeggioApp</a><nav aria-label="Navigazione principale"><a href="./">L’applicazione</a><a href="privacy.html" aria-current="page">Privacy</a><a href="termini.html">Termini d’uso</a></nav></header>
+  <main id="contenuto" class="document">
+    <p class="eyebrow">ManeggioApp</p><h1>Informativa privacy</h1><p class="meta">Ultimo aggiornamento: 23 settembre 2026</p>
+    <p>Questa informativa descrive il trattamento dei dati da parte dell’applicazione desktop ManeggioApp e delle sue pagine informative. Il referente per l’applicazione è Walter Paci, contattabile all’indirizzo <a href="mailto:walter.paci@gmail.com">walter.paci@gmail.com</a>.</p>
+    <h2>1. Dati gestiti e finalità</h2>
+    <p>ManeggioApp gestisce i dati inseriti dall’utilizzatore per organizzare l’attività del maneggio: anagrafiche dei cavalieri, lezioni, partecipazioni, note, pacchetti e acquisti. Questi dati sono conservati nel database locale sul computer. Chi utilizza l’app per gestire dati di altre persone è responsabile della loro raccolta, correttezza, comunicazione agli interessati e conservazione.</p>
+    <h2>2. Collegamento facoltativo a Google Calendar</h2>
+    <p>La sincronizzazione viene attivata mediante autorizzazione dell’account Google. L’app richiede il permesso <code>https://www.googleapis.com/auth/calendar</code>, che consente un accesso ampio alla lettura e gestione dei calendari e degli eventi dell’account. L’uso effettivo nell’app è finalizzato alla sincronizzazione delle lezioni:</p>
+    <ul>
+      <li>leggere l’elenco dei calendari e i relativi identificativi, nomi e permessi per individuare il calendario di destinazione;</li>
+      <li>creare, se necessario, un calendario dedicato chiamato normalmente “Maneggio”, oppure usare quello configurato dall’utilizzatore;</li>
+      <li>creare, aggiornare ed eliminare gli eventi associati alle lezioni, conservando nel database locale gli identificativi restituiti da Google.</li>
+    </ul>
+    <p>Gli eventi inviati a Google contengono data, ora di inizio e fine, fuso orario, nomi dei partecipanti e note eventualmente inserite. Per le lezioni senza partecipanti, le note possono comparire anche nel titolo dell’evento. I dati di acquisto e il resto dell’anagrafica non sono inclusi negli eventi.</p>
+    <p>La sincronizzazione è unidirezionale, dall’app a Google Calendar. Durante il passaggio da versioni precedenti al calendario dedicato, l’app può eliminare dal calendario principale gli eventi delle lezioni di cui conosce già l’identificativo, prima di ricrearli nella nuova destinazione.</p>
+    <h2>3. Autenticazione, conservazione e sicurezza</h2>
+    <p>L’accesso avviene attraverso la schermata di autorizzazione Google: ManeggioApp non riceve né memorizza la password Google. I token di accesso e rinnovo sono salvati in un file locale per consentire le sincronizzazioni successive. Le comunicazioni con le API Google avvengono tramite HTTPS.</p>
+    <p>Il database, i backup e i file di autorizzazione rimangono nella cartella dati dell’app sul computer, salvo copie effettuate dall’utilizzatore o da servizi di backup da lui configurati. L’app non applica una propria cifratura a questi file: la loro protezione dipende anche dalle autorizzazioni del sistema operativo e dalla sicurezza del dispositivo.</p>
+    <p>I dati locali e i backup vengono conservati fino alla loro cancellazione da parte dell’utilizzatore. Gli eventi sincronizzati rimangono su Google Calendar fino alla loro eliminazione tramite l’app, quando la sincronizzazione riesce, oppure direttamente nel calendario. L’app non trasmette automaticamente il database o i token a un server dello sviluppatore.</p>
+    <h2>4. Condivisione e utilizzo limitato</h2>
+    <p>La sincronizzazione comunica a Google i dati degli eventi per fornire la funzione calendario. Gli eventi sono visibili alle persone che hanno accesso al calendario secondo le impostazioni di condivisione dell’account. Il trattamento effettuato da Google è descritto nella <a href="https://policies.google.com/privacy?hl=it">sua informativa privacy</a>.</p>
+    <p>I dati ottenuti tramite le API Google sono utilizzati esclusivamente per la funzione di sincronizzazione descritta. Non sono venduti, usati per pubblicità o profilazione, né impiegati per addestrare modelli di intelligenza artificiale. Lo sviluppatore non dispone di un accesso remoto automatico ai dati dell’installazione.</p>
+    <p>L’uso delle informazioni ricevute dalle API Google rispetta la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> e la <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API User Data and Developer Policy</a>, inclusi i requisiti di utilizzo limitato (Limited Use).</p>
+    <h2>5. Revoca dell’accesso e cancellazione</h2>
+    <p>Puoi revocare l’autorizzazione dalla pagina <a href="https://myaccount.google.com/connections">Connessioni con app e servizi di terze parti del tuo account Google</a>, selezionando l’applicazione e rimuovendone l’accesso. La revoca impedisce ulteriori accessi autorizzati, ma non elimina gli eventi già creati né i dati locali.</p>
+    <p>Per rimuovere le credenziali conservate sul dispositivo, chiudi ManeggioApp ed elimina il file <code>google_token.json</code> dalla cartella dati. Per disattivare la configurazione della sincronizzazione, rimuovi anche <code>google_credentials.json</code>. Nell’installazione Windows standard la cartella si trova in <code>%LOCALAPPDATA%\ManeggioApp\data</code>; può essere diversa se è stata configurata manualmente.</p>
+    <p>Per eliminare i dati delle lezioni, utilizza l’applicazione e verifica l’esito della sincronizzazione. Per una rimozione completa, elimina anche le copie e i backup locali interessati e gli eventi residui in Google Calendar. Se elimini un intero calendario, verifica prima che non contenga altri eventi da conservare.</p>
+    <p>Per assistenza, accesso, correzione o cancellazione dei dati, puoi contattare il referente indicato sopra. Se i dati sono gestiti da un maneggio che utilizza l’app, rivolgiti anche al responsabile di quel maneggio: lo sviluppatore non può cancellare da remoto il suo database locale.</p>
+    <h2>6. Pagine web e contatti di assistenza</h2>
+    <p>Queste pagine informative non includono moduli di raccolta dati, strumenti di analisi o cookie pubblicitari. Sono ospitate su GitHub Pages, che può trattare informazioni tecniche delle richieste, compreso l’indirizzo IP, secondo la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+    <p>Se invii un’email di assistenza, l’indirizzo e i contenuti del messaggio sono utilizzati per rispondere alla richiesta. Non inviare password, token Google o database contenenti dati personali senza aver concordato prima una modalità adeguata di assistenza.</p>
+    <h2>7. Modifiche</h2><p>Eventuali aggiornamenti saranno pubblicati a questo indirizzo con una nuova data di revisione. Un diverso utilizzo dei dati Google richiederà un aggiornamento delle informazioni e, quando necessario, una nuova autorizzazione.</p>
+  </main>
+  <footer><span>ManeggioApp · Walter Paci</span><span><a href="./">L’applicazione</a> · <a href="termini.html">Termini d’uso</a></span></footer>
+</body>
+</html>
