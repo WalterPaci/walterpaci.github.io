@@ -400,6 +400,36 @@ test('The archive renders all records and filter metadata before JavaScript runs
   }
 });
 
+test('Both archives preserve author order, highlight Walter and link documented collaborators', async () => {
+  for (const prefix of ['', 'it/']) {
+    const read = page => readFile(new URL('./dist/' + prefix + page + '.html', import.meta.url), 'utf8');
+    const papers = await read('publications');
+    const profiles = new Map();
+    for (const paper of publications) {
+      const entry = papers.split('id="' + paper.id + '"')[1].split('</li>')[0];
+      const byline = entry.match(/<p class="authors">(.*?)<\/p>/)[1];
+      assert.equal(byline.replace(/<[^>]*>/g, ''), paper.authors);
+      assert.equal(byline.match(/<strong>Walter Paci<\/strong>/g)?.length, 1);
+      const links = [...byline.matchAll(/<a class="person-link" href="(https:\/\/[^"]+)">([^<]+)<\/a>/g)];
+      assert.deepEqual(links.map(([, , name]) => name), paper.authors.split(', ').filter(name => name !== 'Walter Paci'));
+      for (const [, href, name] of links) {
+        if (profiles.has(name)) assert.equal(href, profiles.get(name));
+        profiles.set(name, href);
+      }
+    }
+    const talks = await read('talks');
+    const seminar = talks.split('Seminario su ironia')[1].split('</li>')[0];
+    assert.ok(seminar.includes('>Greta Mazzaggio</a>'));
+    assert.ok(seminar.includes('href="' + profiles.get('Valentina Saccone') + '">Valentina Saccone</a>'));
+    const campobasso = talks.split('data-city="Campobasso"><div class="talks-meta">')[1].split('</li>')[0];
+    assert.ok(campobasso.includes('href="' + profiles.get('Lorenzo Gregori') + '">Lorenzo Gregori</a>'));
+    if (prefix) {
+      assert.ok(talks.includes('Laurea magistrale in Informatica umanistica, Università di Pisa'));
+      assert.ok((await read('news')).includes('laurea magistrale in Informatica umanistica'));
+    }
+  }
+});
+
 test('Map links reach the documented visiting seminars and the rest of the chronology', async () => {
   const html = await readFile(new URL('./dist/talks.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('./src/chapters.css', import.meta.url), 'utf8');

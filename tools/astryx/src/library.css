@@ -77,6 +77,19 @@
 .paper-venue time { display: block; font-size: 1.2rem; margin-bottom: .45rem; }
 #profile .papers h2 { font-size: clamp(1.55rem, 2.6vw, 2.4rem); }
 #profile .papers .authors { margin-block: .9rem; color: var(--bio); }
+#profile .authors strong, #profile .person-link { display: inline-block; max-width: 100%; }
+#profile .authors strong { font-weight: 800; color: var(--ink); }
+#profile .talks-collaborators { margin-top: .5rem; color: var(--bio); font-size: .94rem; }
+#profile .person-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+#profile .person-link:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
 .papers summary { cursor: pointer; list-style: none; width: fit-content; }
 .papers summary::-webkit-details-marker { display: none; }
 .papers summary::before { content: '+'; display: inline-block; width: 1.25rem; }

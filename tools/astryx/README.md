@@ -8,6 +8,8 @@ Update the full news archives together in `_includes/news-box.html` and `tools/a
 
 ## Build and content
 
+Maintain public collaborator links in `src/contributors.jsx`. Publication bylines follow the exact order in `src/publications.mjs`. For talks, add `collaborators` only when the programme or a first-person announcement credits them. The [LABLITA programme](https://www.liu.unifi.it/vp-21-lableeting.html) and the [Campobasso programme](https://accademiadellacrusca.it/it/contenuti/convegno-amministrazione-attiva-semplicit-e-chiarezza-per-la-comunicazione-amministrativa/36501) document the group presentations. The January and February 2025 news entries document the joint work on irony with Valentina Saccone.
+
 From this directory with Node 24, run `npm ci` and `npm run build:pages`. The latter tests the site and packages the Ombra Rame homepage, archives, CVs and public assets into `pages/`. The GitHub Pages workflow uploads only that directory. The old CV download URL now serves the current academic PDF. Print layouts stay in `dist/`.
 
 For local development run `npm run build` and `npm test`. Open `dist/ombra.html` for the current design. Additional comparison previews require the original local artwork (`portrait.png`, `landscape.png` and `indice.webp`).

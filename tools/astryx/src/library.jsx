@@ -1,4 +1,5 @@
 import { publications } from './publications.mjs';
+import { Contributors } from './contributors.jsx';
 import { talks, italianCity } from './career.jsx';
 import { land } from './europe.mjs';
 import './library.css';
@@ -39,7 +40,7 @@ export function Library({it = false}) {
         <p className="paper-venue"><time>{paper.year}</time>{paper.venue}</p>
         <div>
           <h2><a href={paper.url}>{paper.title}</a></h2>
-          <p className="authors">{paper.authors}</p>
+          <p className="authors"><Contributors names={paper.authors.split(', ')}/></p>
           <details>
             <summary>{it ? 'Sintesi della ricerca' : 'Research summary'}</summary>
             <p>{it ? paper.summaryIt : paper.summary}</p>

@@ -1,5 +1,6 @@
 import './career.css';
 import { researchDatasets } from './publications.mjs';
+import { Contributors } from './contributors.jsx';
 
 const source = 'https://walterpaci.github.io/talks_and_conf/';
 
@@ -19,8 +20,9 @@ export const talks = [
   {
     year: 2025, city: 'Florence', country: 'Italy', type: 'Research seminar',
     title: 'Seminario su ironia',
-    venue: 'LABLITA, University of Florence · 22 July, with Greta Mazzaggio and Valentina Saccone', url: lab,
-    venueIt: 'LABLITA, Università di Firenze · 22 luglio, con Greta Mazzaggio e Valentina Saccone',
+    venue: 'LABLITA, University of Florence · 22 July', url: lab,
+    venueIt: 'LABLITA, Università di Firenze · 22 luglio',
+    collaborators: ['Greta Mazzaggio', 'Valentina Saccone'],
   },
   {
     year: 2025, city: 'Vienna', country: 'Austria', type: 'Poster',
@@ -39,6 +41,7 @@ export const talks = [
     title: '“In my political ingenuity...”: how LLMs detect and classify irony in Italian political discourse',
     venue: 'Humans, Machines, Language (HuMaLa 2025), University of Granada',
     venueIt: 'Humans, Machines, Language (HuMaLa 2025), Università di Granada',
+    collaborators: ['Valentina Saccone'],
     url: 'https://sites.google.com/view/humans-machines-language/events/2025-conference',
   },
   {
@@ -52,6 +55,7 @@ export const talks = [
     year: 2025, city: 'Florence', country: 'Italy', type: 'Talk',
     title: '“Nella mia ingenuità politica...”: come i Large Language Models riconoscono e analizzano l’ironia nell’italiano parlato politico',
     venue: 'Advances in the Language into Act Theory and Applications, Lablita Workshop: le conversazioni del GSCP',
+    collaborators: ['Valentina Saccone'],
     url: source,
   },
   {
@@ -77,6 +81,8 @@ export const talks = [
     title: 'Valutazione di tecniche di prompt engineering per la semplificazione dell’italiano burocratico e professionale',
     venue: 'Amministrazione attiva: semplicità e chiarezza per la comunicazione amministrativa, University of Molise',
     venueIt: 'Amministrazione attiva: semplicità e chiarezza per la comunicazione amministrativa, Università degli Studi del Molise',
+    // The conference programme credits a different group from the later paper.
+    collaborators: ['Giovanni Acerboni', 'Claudia Gigliotti', 'Lorenzo Gregori', 'Alessandro Panunzi', 'Maria Roberta Perugini'],
     url: 'https://accademiadellacrusca.it/it/contenuti/convegno-amministrazione-attiva-semplicit-e-chiarezza-per-la-comunicazione-amministrativa/36501',
   },
   {
@@ -89,7 +95,7 @@ export const talks = [
     year: 2024, city: 'Pisa', country: 'Italy', type: 'Invited talk',
     title: 'Large Language Models and Prompt Engineering techniques',
     venue: 'Master of Digital Humanities, University of Pisa',
-    venueIt: 'Master of Digital Humanities, Università di Pisa',
+    venueIt: 'Laurea magistrale in Informatica umanistica, Università di Pisa',
     url: source,
   },
   {
@@ -258,6 +264,10 @@ export function Talks({children, it = false}) {
               <p className="talks-type">{it ? italianTalkType(talk.type) : talk.type}</p>
               <h2>{talk.url && talk.url !== source ? <a href={talk.url}>{talk.title}</a> : talk.title}</h2>
               <p className="talks-venue">{it ? talk.venueIt ?? talk.venue : talk.venue}</p>
+              {talk.collaborators && <p className="talks-collaborators">
+                {it ? 'In collaborazione con ' : 'In collaboration with '}
+                <Contributors names={talk.collaborators} talk it={it}/>
+              </p>}
             </div>
           </li>)}
         </ol>
