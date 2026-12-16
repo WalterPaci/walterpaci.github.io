@@ -107,7 +107,7 @@ export function PrintCV() {
     <Sheet page={1}>
       <Heading title="Computational linguist · Computational pragmatics and language model evaluation" email="walter.paci@unifi.it"/>
       <h2>Research profile</h2>
-      <p>I study how people and language models interpret implicit meaning. I combine corpus annotation and human evaluation to test pragmatic inference using four datasets derived from the Italian IMPAQTS corpus.</p>
+      <p>I study how people and language models interpret implicit meaning. I combine corpus annotation and human evaluation to test pragmatic inference using datasets derived from the Italian IMPAQTS corpus.</p>
       <dl className="cv-datasets">
         {researchDatasets.map(dataset => <Fragment key={dataset.name}>
           <dt><a href={dataset.url}>{dataset.name}</a></dt><dd>{dataset.summary}</dd>

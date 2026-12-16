@@ -228,7 +228,9 @@ export function Career({it = false}) {
       <ul className="career-timeline career-datasets">
         {researchDatasets.map(dataset => <li key={dataset.name}>
           <a className="career-period" href={dataset.url}>{dataset.name}</a>
-          <p>{it ? dataset.summaryIt : dataset.summary + (dataset.detail ? ' ' + dataset.detail : '')}</p>
+          <p>{it ? dataset.summaryIt : dataset.summary + (dataset.detail ? ' ' + dataset.detail : '')}
+            {dataset.dataUrl && <> <a href={dataset.dataUrl}>{it ? 'Testi e annotazioni' : 'Transcripts and annotations'}</a></>}
+          </p>
         </li>)}
       </ul>
     </section>

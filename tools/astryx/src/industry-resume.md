@@ -2,7 +2,7 @@
 Florence, Italy | walter.paci@gmail.com | walterpaci.github.io | linkedin.com/in/walter-paci | github.com/WalterPaci
 
 ## Summary
-Computational linguist with a PhD in Digital Humanities, specializing in natural language processing (NLP) and large language model (LLM) evaluation. Co-developed IMPAQTS-PID to test how LLMs interpret implicit meaning across 31,822 passages. Built IMPAQTS-X to compare three LLM judges with expert ratings of 150 explanations.
+Computational linguist with a PhD in Digital Humanities, specializing in natural language processing (NLP) and large language model (LLM) evaluation. Co-developed IMPAQTS-PID to test how LLMs interpret implicit meaning across 31,822 passages. Built IMPAQTS-X to compare three LLM judges with expert ratings of 150 explanations. Co-organized IMPOLS at EVALITA 2026 and published training data for three tasks in a multimodal benchmark of 2,637 speech excerpts.
 
 ## Experience
 ### Prompt Engineer and AI Expert | FairyMinds Technologies | Florence, Italy | Feb 2026 - Present

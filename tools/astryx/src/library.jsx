@@ -51,6 +51,8 @@ export function Library({it = false}) {
             <a href={paper.url}>{it ? 'Scheda della pubblicazione' : 'Publication record'}</a>
             {paper.pdf && <a href={paper.pdf}>PDF</a>}
             {paper.doi && <a href={'https://doi.org/' + paper.doi}>DOI</a>}
+            {paper.dataset && <a href={paper.dataset}>Dataset</a>}
+            {paper.code && <a href={paper.code}>{it ? 'Codice' : 'Code'}</a>}
           </div>
         </div>
       </li>)}

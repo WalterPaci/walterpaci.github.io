@@ -470,6 +470,31 @@ test('Map links reach the documented visiting seminars and the rest of the chron
   }
 });
 
+test('Publication resources distinguish released data, evaluation code and paper-only references', async () => {
+  const pid = 'https://github.com/WalterPaci/IMPAQTS-PID';
+  const impols = 'https://github.com/liu-dilef/IMPOLS-task';
+  const links = {
+    'impols-evalita': [impols + '/tree/main/data', impols + '/blob/main/impols_eval.py'],
+    'pretend-not-to-understand': [pid + '/tree/main/data', pid],
+    'teaching-llms': [pid + '/tree/main/data'],
+  };
+  for (const prefix of ['', 'it/']) {
+    const read = page => readFile(new URL('./dist/' + prefix + page + '.html', import.meta.url), 'utf8');
+    const papers = await read('publications');
+    for (const {id} of publications) {
+      const entry = papers.split('id="' + id + '"')[1].split('</li>')[0].split('class="paper-links"')[1];
+      const resources = [...entry.matchAll(/<a href="([^"]+)">(Dataset|Code|Codice)<\/a>/g)];
+      assert.deepEqual(resources.map(match => match[1]), links[id] ?? [], id);
+      if (resources.length === 2) assert.equal(resources[1][2], prefix ? 'Codice' : 'Code');
+    }
+    const datasets = (await read('cv')).split('id="datasets-heading"')[1].split('</section>')[0];
+    assert.ok(datasets.includes('href="' + impols + '">IMPOLS</a>'));
+    assert.ok(datasets.includes('href="' + impols + '/tree/main/data"'));
+    assert.ok(datasets.includes(prefix ? '2.637' : '2,637'));
+    assert.ok(datasets.includes('href="https://aclanthology.org/2026.politicalnlp-1.18/">IMPAQTS-PIDMM</a>'));
+  }
+});
+
 test('CV offers separate reviewed academic and industry downloads', async () => {
   const cv = await readFile(new URL('./dist/cv.html', import.meta.url), 'utf8');
   assert.match(cv, /Walter-Paci-Academic-CV\.pdf" download="">Academic CV \(PDF\)/);
@@ -529,14 +554,15 @@ test('CV offers separate reviewed academic and industry downloads', async () => 
   assert.match(industry, /walter\.paci@gmail\.com/);
   assert.match(industry, /natural language processing \(NLP\)/i);
   assert.match(print, /Computational linguist · Computational pragmatics/);
-  assert.deepEqual(researchDatasets.map(item => item.name), ['IMPAQTS-PID', 'IMPAQTS-X', 'Iron-IMPAQTS', 'IMPAQTS-PIDMM']);
+  assert.deepEqual(researchDatasets.map(item => item.name), ['IMPAQTS-PID', 'IMPAQTS-X', 'Iron-IMPAQTS', 'IMPAQTS-PIDMM', 'IMPOLS']);
+  assert.match(industry, /IMPOLS<\/b><\/a> at EVALITA 2026.*2,637/);
   const resources = cv.split('id="datasets-heading"')[1].split('</section>')[0];
   for (const {name, url, summary} of researchDatasets) {
     for (const block of [resources, print]) {
       assert.ok(block.includes('href="' + url + '">' + name + '</a>'), name);
       assert.ok(block.includes(summary), name);
     }
-    if (name === 'IMPAQTS-PID' || name === 'IMPAQTS-X') {
+    if (['IMPAQTS-PID', 'IMPAQTS-X', 'IMPOLS'].includes(name)) {
       assert.ok(industry.includes('href="' + url + '"><b>' + name + '</b></a>'));
     }
   }
@@ -546,8 +572,8 @@ test('CV offers separate reviewed academic and industry downloads', async () => 
   assert.match(fairyMinds, /generative AI pipelines in Python[\s\S]*character identity[\s\S]*LLM-as-a-judge[\s\S]*inference latency/);
   assert.doesNotMatch(fairyMinds, /\d+\s+(?:titles|books|covers|stories)\b/i);
   for (const [file, source, expected] of [
-    ['Walter-Paci-Academic-CV.pdf', print + css, '1929aeda679ff4f2e2d6aed224f1a74cffb60cceb99171a2a5d0280304d9754a'],
-    ['Walter-Paci-Industry-Resume.pdf', industry + css, 'c5fb52d74837a21271bdcdf689c7eccfe62e3e9de2afbedd16b6c677f89beb02'],
+    ['Walter-Paci-Academic-CV.pdf', print + css, 'de74864b2bee097422e4768bcaa8a2eaa976c32eda10b601115666f0bea089a0'],
+    ['Walter-Paci-Industry-Resume.pdf', industry + css, 'c794a4e018b0e50cb6a22c10be7c33bbb756877ef6613907f37e59ff46039935'],
   ]) {
     assert.ok(cv.includes('href="./' + file + '" download'));
     const pdf = await readFile(new URL('./dist/' + file, import.meta.url));

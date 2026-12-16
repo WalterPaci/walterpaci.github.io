@@ -32,12 +32,12 @@
   gap: 2mm;
   align-items: baseline;
   font-size: 16pt;
-  margin: 2.8mm 0 1.5mm;
+  margin: 2.1mm 0 1.5mm;
 }
 #profile .cv-sheet h2:first-child { margin-top: 0; }
 .cv-sheet h2::after { content: ''; flex: 1; background: #555; height: .65pt; }
 .cv-entry, .cv-records li { break-inside: avoid; }
-.cv-entry + .cv-entry, .cv-line + .cv-entry, .cv-records li + li { margin-top: 1.7mm; }
+.cv-entry + .cv-entry, .cv-line + .cv-entry, .cv-records li + li { margin-top: 1.45mm; }
 .cv-entry > div, .cv-records li > div, .cv-line {
   display: flex;
   align-items: baseline;

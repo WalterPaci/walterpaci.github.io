@@ -1,3 +1,7 @@
+const pidData = 'https://github.com/WalterPaci/IMPAQTS-PID/tree/main/data';
+const impolsRepo = 'https://github.com/liu-dilef/IMPOLS-task';
+const impolsData = impolsRepo + '/tree/main/data';
+
 // Records are ordered by publication year, most recent first.
 // Transcribe the online publication record verbatim, including differences from the PDF.
 // See README for the UniFi records used when the publisher omits the abstract.
@@ -16,6 +20,7 @@ export const publications = [
     summaryIt: 'Valutazione di modelli linguistici instruction-tuned sul benchmark IMPAQTS-PID per interpretare contenuti impliciti nel discorso politico italiano.',
     url: 'https://aclanthology.org/2026.cmcl-1.17/',
     pdf: 'https://aclanthology.org/2026.cmcl-1.17.pdf',
+    dataset: pidData,
     doi: '10.63317/4da4mm3sngm7',
   },
   {
@@ -49,6 +54,8 @@ export const publications = [
     summaryIt: 'Presentazione della shared task IMPOLS sul riconoscimento e la classificazione di contenuti impliciti potenzialmente manipolativi nel discorso politico italiano.',
     url: 'https://aclanthology.org/2026.evalita-1.69/',
     pdf: 'https://aclanthology.org/2026.evalita-1.69.pdf',
+    dataset: impolsData,
+    code: impolsRepo + '/blob/main/impols_eval.py',
   },
   {
     id: 'further-exercise',
@@ -81,6 +88,8 @@ export const publications = [
     summaryIt: 'Studio sulla capacità dei grandi modelli linguistici di interpretare contenuti impliciti nel discorso politico italiano, con domande a scelta multipla e spiegazioni aperte.',
     url: 'https://aclanthology.org/2025.findings-acl.804/',
     pdf: 'https://aclanthology.org/2025.findings-acl.804.pdf',
+    dataset: pidData,
+    code: 'https://github.com/WalterPaci/IMPAQTS-PID',
     doi: '10.18653/v1/2025.findings-acl.804',
   },
   {
@@ -168,5 +177,13 @@ export const researchDatasets = [
     url: publications.find(paper => paper.id === 'evaluating-speechlms').url,
     summary: 'Compared text and speech models on 1,591 passages paired with audio.',
     summaryIt: "Ho confrontato modelli testuali e vocali su 1.591 passaggi associati ad audio.",
+  },
+  {
+    name: 'IMPOLS',
+    url: impolsRepo,
+    dataUrl: impolsData,
+    summary: 'Co-developed a benchmark of 2,637 speech excerpts with audio and annotated transcripts.',
+    detail: 'I co-organized IMPOLS at EVALITA 2026 and published training data for three subtasks on detecting and classifying implicit meaning.',
+    summaryIt: 'Ho contribuito a sviluppare un benchmark di 2.637 estratti di discorsi con audio e trascrizioni annotate. A EVALITA 2026 ho collaborato all’organizzazione di IMPOLS e alla pubblicazione dei dati di addestramento per le tre prove di riconoscimento e classificazione dei contenuti impliciti.',
   },
 ];
