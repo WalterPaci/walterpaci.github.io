@@ -113,6 +113,11 @@
 #profile .chiaroscuro h1 { font-size: min(10.3vw, 9rem); line-height: .84; }
 .chiaroscuro i { display: block; color: var(--signature); }
 #profile .chiaroscuro .role { margin: 2rem 0 1.2rem; font-size: clamp(1.1rem, 1.8vw, 1.65rem); }
+#profile .chiaroscuro .bio-opening {
+  margin-bottom: .75rem;
+  font: italic 400 clamp(1.12rem, 1.54vw, 1.38rem)/1.3 Spectral, serif;
+  text-wrap: balance;
+}
 #profile .chiaroscuro .bio { max-width: 49ch; margin-bottom: 2rem; color: var(--bio); font-size: clamp(1rem, 1.3vw, 1.2rem); }
 
 /* Indice */

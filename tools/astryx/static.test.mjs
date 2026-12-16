@@ -307,6 +307,7 @@ for (const name of pagesOnly ? ['ombra'] : ['index', 'atlante', 'studio', ...dar
       assert.match(html, /<button id="mode-toggle"[^>]+hidden/);
       assert.doesNotMatch(html, /<details|<summary|work-filter|AI-powered creative workflows/);
       assert.match(html, /Selected publications/);
+      assert.match(html, /class="bio-opening">[^<]+hint to leave\?<\/p><p class="bio">I build datasets/);
       assert.match(html, /class="bio"[^]*?datasets[^]*?language models[^]*?University of Florence[^]*?FairyMinds[^]*?illustrating personalized children’s books/);
       assert.match(html, /aria-label="Walter Paci, home"/);
       const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
@@ -425,6 +426,8 @@ test('Map links reach the documented visiting seminars and the rest of the chron
 
 test('CV offers separate reviewed academic and industry downloads', async () => {
   const cv = await readFile(new URL('./dist/cv.html', import.meta.url), 'utf8');
+  assert.match(cv, /Walter-Paci-Academic-CV\.pdf" download="">Academic CV \(PDF\)/);
+  assert.match(cv, /Walter-Paci-Industry-Resume\.pdf" download="">Industry CV \(PDF\)/);
   assert.match(cv, /April 2026–present/);
   assert.match(cv, /30 November 2026/);
   assert.doesNotMatch(cv, /CV_Walter_Paci\.pdf/);

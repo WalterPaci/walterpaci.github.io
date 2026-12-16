@@ -72,9 +72,8 @@ function Mark({design}) {
     {[0, 30, 60, 90, 120, 150].map(angle =>
       <rect x="17" y="0" width="6" height="40" transform={'rotate(' + angle + ' 20 20)'} fill="currentColor" key={angle}/>)}
   </svg>;
-  if (design === 'ombra') return <>
-    <span className="initials">W.P.</span>
-    <span className="byline" aria-hidden="true">W{'alter Paci'.split('').map((letter, index) =>
+  if (design === 'ombra') return <>W<span className="initials">.P.</span>
+    <span className="byline" aria-hidden="true">{'alter Paci'.split('').map((letter, index) =>
       <span key={index} style={{'--letter': index}}>{letter}</span>)}</span>
   </>;
   return design === 'rivista' ? <b>wp</b> : design === 'atlante' ? 'WP' : 'Walter Paci';
@@ -114,7 +113,7 @@ function Masthead({design, page}) {
 }
 
 function Bio() {
-  return <p className="bio">“It’s getting late.” Is that an observation or a hint to leave? I build datasets to test how well language models read between the lines. I’m a research fellow at the <Link href={university}>University of Florence</Link>. At <Link href={fairy}>FairyMinds</Link>, I develop and evaluate AI tools for writing and illustrating personalized children’s books.</p>;
+  return <p className="bio">I build datasets to test how well language models read between the lines. I’m a research fellow at the <Link href={university}>University of Florence</Link>. At <Link href={fairy}>FairyMinds</Link>, I develop and evaluate AI tools for writing and illustrating personalized children’s books.</p>;
 }
 
 function News() {
@@ -242,6 +241,7 @@ function Ombra() {
             <img src="ombra-light.webp" className="day-photo" width="1122" height="1402" alt="Walter Paci"/>
             <div>
               <p className="role">Computational linguist in Florence</p>
+              <p className="bio-opening">“It’s getting late.” Is that an observation or a hint to leave?</p>
               <Bio/>
               <Link href="#work">Selected publications <Arrow down/></Link>
             </div>

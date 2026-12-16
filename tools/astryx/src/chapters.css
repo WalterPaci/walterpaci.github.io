@@ -29,11 +29,26 @@
 }
 .byline { display: none; }
 @media (min-width: 781px) {
-  header:is([data-chapter=contact], [data-chapter=work]) .initials { display: none; }
-  header:is([data-chapter=contact], [data-chapter=work]) .byline { display: inline; white-space: nowrap; }
+  /* The W stays in place. Only the visible ending sizes the home link. */
+  [data-design=ombra] .mark { display: inline-grid; white-space: nowrap; }
+  .initials, .byline { grid-area: 1 / 2; }
+  .byline { display: block; width: 0; pointer-events: none; }
+  .byline span { opacity: 0; visibility: hidden; }
+  header:is([data-chapter=contact], [data-chapter=work]) .initials {
+    opacity: 0;
+    visibility: hidden;
+  }
+  header:is([data-chapter=contact], [data-chapter=work]) .byline { width: auto; pointer-events: auto; }
+  header:is([data-chapter=contact], [data-chapter=work]) .byline span { opacity: 1; visibility: visible; }
 }
 @media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
-  .byline span { animation: ombra-in .14s ease-out calc(.08s + var(--letter) * .065s) backwards; }
+  .initials, .byline span { transition: opacity .14s ease-out, visibility .14s; }
+  .initials { transition-delay: .5s; }
+  .byline span { transition-delay: calc((9 - var(--letter)) * .045s); }
+  header:is([data-chapter=contact], [data-chapter=work]) .initials { transition-delay: 0s; }
+  header:is([data-chapter=contact], [data-chapter=work]) .byline span {
+    transition-delay: calc(.1s + var(--letter) * .065s);
+  }
 }
 [data-design=ombra] #work { padding: 0; }
 [data-design=ombra] #work-panel {

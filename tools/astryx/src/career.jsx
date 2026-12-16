@@ -145,7 +145,7 @@ export function Career() {
         <p>Research appointments, visiting positions, publications and invited talks.</p>
       </div>
       <div>
-        <a href="./Walter-Paci-Industry-Resume.pdf" download>Industry résumé (PDF)</a>
+        <a href="./Walter-Paci-Industry-Resume.pdf" download>Industry CV (PDF)</a>
         <p>LLM evaluation, pragmatic inference and multimodal benchmarks.</p>
       </div>
     </div>
