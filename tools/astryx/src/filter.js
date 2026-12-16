@@ -2,6 +2,9 @@
   const form = document.querySelector('.facets');
   const papers = document.querySelectorAll('.papers li');
   const count = document.querySelector('.result-count');
+  const [none, one, many] = document.documentElement.lang === 'it'
+    ? ['Nessun risultato', 'pubblicazione', 'pubblicazioni']
+    : ['No matches', 'publication', 'publications'];
   function filter() {
     const active = [...new FormData(form)].filter(([, value]) => value);
     let total = 0;
@@ -9,8 +12,7 @@
       paper.hidden = !active.every(([key, value]) => paper.dataset[key] === value);
       if (!paper.hidden) total++;
     }
-    count.textContent = total ? total + (total === 1 ? ' publication' : ' publications')
-      : 'No matches';
+    count.textContent = total ? total + ' ' + (total === 1 ? one : many) : none;
   }
   function showResults() {
     filter();

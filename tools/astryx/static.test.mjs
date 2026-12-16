@@ -515,8 +515,9 @@ test('CV offers separate reviewed academic and industry downloads', async () => 
 test('Ombra keeps its palette and lightsaber in sync across system changes, clicks and reloads', async () => {
   const script = await readFile(new URL('./dist/mode.js', import.meta.url), 'utf8');
   const preferences = new Map();
-  function load(storage = preferences) {
-    const root = {dataset: {}};
+  function load(storage = preferences, pathname = '/', hash = '', type = 'navigate') {
+    const root = {lang: pathname.startsWith('/it/') ? 'it' : 'en', dataset: {}};
+    const location = {pathname, hash, search: '?visit=1', replace(url) { this.redirect = url; }};
     const icon = {};
     const scheme = {};
     const theme = {dataset: {}};
@@ -525,13 +526,21 @@ test('Ombra keeps its palette and lightsaber in sync across system changes, clic
       setAttribute(key, value) { this[key] = value; },
       addEventListener(event, callback) { this[event] = callback; },
     };
+    const language = {
+      hreflang: root.lang === 'it' ? 'en' : 'it',
+      closest: () => ({dataset: {chapter: pathname === '/' ? 'work' : undefined}}),
+      addEventListener(event, callback) { this[event] = callback; },
+    };
     const nodes = {
+      '.languages a': language,
       'link[rel="icon"]': icon, 'meta[name="color-scheme"]': scheme,
       '#mode-toggle': button, '[data-astryx-theme]': theme,
     };
     const system = {matches: false, addEventListener(event, callback) { this[event] = callback; }};
     const events = {};
     runInNewContext(script, {
+      location,
+      performance: {getEntriesByType: () => [{type}]},
       window: {addEventListener: (name, handler) => { events[name] = handler; }},
       document: {
         documentElement: root,
@@ -549,7 +558,7 @@ test('Ombra keeps its palette and lightsaber in sync across system changes, clic
       assert.equal(button.hidden, false);
       assert.equal(button['aria-label'], mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
-    return {system, button, check, events, root};
+    return {system, button, check, events, root, location, language, icon};
   }
   const page = load();
   page.events.pagereveal({viewTransition: null});
@@ -569,6 +578,24 @@ test('Ombra keeps its palette and lightsaber in sync across system changes, clic
   const blocked = load(null);
   blocked.button.click();
   blocked.check('dark');
+  blocked.language.click({});
+  page.language.click({ctrlKey: true});
+  assert.equal(preferences.has('language'), false);
+  page.language.click({});
+  assert.equal(page.language.hash, 'work');
+  assert.equal(preferences.get('language'), 'it');
+  assert.equal(load().location.redirect, './it/?visit=1');
+  assert.equal(load(preferences, '/cv.html').location.redirect, undefined);
+  assert.equal(load(preferences, '/', '#contact').location.redirect, undefined);
+  assert.equal(load(preferences, '/', '', 'back_forward').location.redirect, undefined);
+  const italian = load(preferences, '/it/talks.html', '#talk-3');
+  assert.equal(italian.location.redirect, undefined);
+  assert.equal(italian.icon.href, '../favicon-dark.png?v=rame');
+  assert.equal(italian.button.title, 'Passa al tema chiaro');
+  italian.language.click({});
+  assert.equal(italian.language.hash, '#talk-3');
+  assert.equal(preferences.get('language'), 'en');
+  assert.equal(load().location.redirect, undefined);
 });
 
 test('A sustained trackpad gesture advances multiple items while small trailing deltas settle', async () => {

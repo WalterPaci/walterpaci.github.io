@@ -13,7 +13,7 @@ if (resolve(output) !== resolve(root, 'pages') || dirname(output) !== root) {
   throw new Error('Invalid Pages output directory');
 }
 await rm(output, { recursive: true, force: true });
-await mkdir(output, { recursive: true });
+await mkdir(join(output, 'it'), { recursive: true });
 
 async function copy(source, target) {
   const destination = join(output, target);
@@ -22,17 +22,25 @@ async function copy(source, target) {
 }
 
 const pages = [
-  ['ombra.html', 'index.html', '/', 'Computational linguistics, implicit meaning and language model evaluation.'],
-  ['news.html', 'news.html', '/news.html', 'News and updates from Walter Paci.'],
-  ['publications.html', 'publications.html', '/publications.html', 'Research publications by Walter Paci.'],
-  ['talks.html', 'talks.html', '/talks.html', 'Talks and conference presentations by Walter Paci.'],
-  ['cv.html', 'cv.html', '/cv.html', 'Academic and industry CVs of Walter Paci.'],
+  ['ombra.html', 'index.html', '/', 'Computational linguistics, implicit meaning and language model evaluation.', 'Linguistica computazionale, significato implicito e valutazione dei modelli linguistici.'],
+  ['news.html', 'news.html', '/news.html', 'News and updates from Walter Paci.', 'Novità e aggiornamenti di Walter Paci.'],
+  ['publications.html', 'publications.html', '/publications.html', 'Research publications by Walter Paci.', 'Pubblicazioni scientifiche di Walter Paci.'],
+  ['talks.html', 'talks.html', '/talks.html', 'Talks and conference presentations by Walter Paci.', 'Interventi, seminari e conferenze di Walter Paci.'],
+  ['cv.html', 'cv.html', '/cv.html', 'Academic and industry CVs of Walter Paci.', 'Formazione, ricerca ed esperienze professionali di Walter Paci.'],
 ];
-for (const [source, target, canonical, description] of pages) {
-  let html = await readFile(join(dist, source), 'utf8');
-  html = html.replaceAll('href="ombra.html#', 'href="./#');
-  html = html.replace('</head>', `  <link rel="canonical" href="${origin}${canonical}">\n  <meta name="description" content="${description}">\n</head>`);
-  await writeFile(join(output, target), html);
+for (const [source, target, path, en, it] of pages) {
+  for (const [folder, description] of [['', en], ['it', it]]) {
+    let html = await readFile(join(dist, folder, source), 'utf8');
+    html = html.replaceAll('href="ombra.html#', 'href="./#')
+      .replace('href="./it/ombra.html"', 'href="./it/"').replace('href="../ombra.html"', 'href="../"');
+    html = html.replace('</head>', `  <link rel="canonical" href="${origin}${folder ? '/it' : ''}${path}">
+  <link rel="alternate" hreflang="en" href="${origin}${path}">
+  <link rel="alternate" hreflang="it" href="${origin}/it${path}">
+  <link rel="alternate" hreflang="x-default" href="${origin}${path}">
+  <meta name="description" content="${description}">
+</head>`);
+    await writeFile(join(output, folder, target), html);
+  }
 }
 
 for (const name of ['site.css', 'mode.js', 'home-history.js', 'news-scroll.js', 'chapters.js',
@@ -70,7 +78,7 @@ for (const [path, destination, title] of [
 <p>This page has moved. <a href="${destination}">Continue to ${title}</a>.</p></main></body></html>\n`);
 }
 
-const sitemap = [...pages.map(([, , path]) => path), '/maneggioapp/', '/maneggioapp/privacy.html', '/maneggioapp/termini.html'];
+const sitemap = [...pages.flatMap(([, , path]) => [path, '/it' + path]), '/maneggioapp/', '/maneggioapp/privacy.html', '/maneggioapp/termini.html'];
 await writeFile(join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`Packaged Pages artifact at ${output}`);

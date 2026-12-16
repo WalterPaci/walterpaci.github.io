@@ -1,5 +1,13 @@
 # Walter Paci · Site editing guide
 
+## English and Italian
+
+The five Ombra Rame pages render in English at the root and in Italian under `/it/`. Open the packaged site through a local HTTP server to test the language selector. It remembers an explicit choice on subsequent visits to the root. Section URLs work directly even without storage or JavaScript. Keep the two English CV files and the original publication and talk titles in both languages.
+
+Update the full news archives together in `_includes/news-box.html` and `tools/astryx/src/news-it.html`. Each highlight, publication and research dataset also needs a `summaryIt` alongside its English summary. Add translated fields such as `detailIt` or `venueIt` to the corresponding entries in `src/career.jsx`. Keep the city keys identical across languages for map navigation. The production tests compare the archives, titles, downloads and links.
+
+## Build and content
+
 From this directory with Node 24, run `npm ci` and `npm run build:pages`. The latter tests the site and packages the Ombra Rame homepage, archives, CVs and public assets into `pages/`. The GitHub Pages workflow uploads only that directory. The old CV download URL now serves the current academic PDF. Print layouts stay in `dist/`.
 
 For local development run `npm run build` and `npm test`. Open `dist/ombra.html` for the current design. Additional comparison previews require the original local artwork (`portrait.png`, `landscape.png` and `indice.webp`).

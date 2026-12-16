@@ -1,29 +1,37 @@
 import { publications } from './publications.mjs';
-import { talks } from './career.jsx';
+import { talks, italianCity } from './career.jsx';
 import { land } from './europe.mjs';
 import './library.css';
 
-function Facet({field, label}) {
+const topicsIt = {
+  Pragmatics: 'Pragmatica',
+  'Text simplification': 'Semplificazione del testo',
+  'Corpus linguistics': 'Linguistica dei corpora',
+};
+
+function Facet({field, label, it}) {
   const values = [...new Set(publications.map(paper => paper[field]))];
   return <label>{label}
     <select name={field}>
-      <option value="">All</option>
-      {values.map(value => <option key={value}>{value}</option>)}
+      <option value="">{it ? (field === 'outlet' ? 'Tutte' : 'Tutti') : 'All'}</option>
+      {values.map(value => <option key={value} value={value}>
+        {it && field === 'topic' ? topicsIt[value] ?? value : value}
+      </option>)}
     </select>
   </label>;
 }
 
-export function Library() {
+export function Library({it = false}) {
   return <div className="publications-page">
     <div className="publications-heading">
-      <h1>Publications</h1>
+      <h1>{it ? 'Pubblicazioni' : 'Publications'}</h1>
       <form className="facets" hidden>
-        <Facet field="year" label="Year"/>
-        <Facet field="topic" label="Research area"/>
-        <Facet field="outlet" label="Venue"/>
-        <button type="reset">Reset</button>
+        <Facet field="year" label={it ? "Anno" : "Year"} it={it}/>
+        <Facet field="topic" label={it ? "Ambito" : "Research area"} it={it}/>
+        <Facet field="outlet" label={it ? "Sede" : "Venue"} it={it}/>
+        <button type="reset">{it ? 'Azzera' : 'Reset'}</button>
       </form>
-      <p className="result-count" role="status">{publications.length} publications</p>
+      <p className="result-count" role="status">{publications.length} {it ? 'pubblicazioni' : 'publications'}</p>
     </div>
     <ol className="papers">
       {publications.map(paper => <li key={paper.id} id={paper.id}
@@ -33,11 +41,11 @@ export function Library() {
           <h2><a href={paper.url}>{paper.title}</a></h2>
           <p className="authors">{paper.authors}</p>
           <details>
-            <summary>Research summary</summary>
-            <p>{paper.summary}</p>
+            <summary>{it ? 'Sintesi della ricerca' : 'Research summary'}</summary>
+            <p>{it ? paper.summaryIt : paper.summary}</p>
           </details>
           <div className="paper-links">
-            <a href={paper.url}>Publication record</a>
+            <a href={paper.url}>{it ? 'Scheda della pubblicazione' : 'Publication record'}</a>
             {paper.pdf && <a href={paper.pdf}>PDF</a>}
             {paper.doi && <a href={'https://doi.org/' + paper.doi}>DOI</a>}
           </div>
@@ -61,23 +69,24 @@ const locations = {
   Pisa: [10.40, 43.72, -12, 9],
 };
 
-export function TalkMap() {
+export function TalkMap({it = false}) {
   const cities = [...new Set(talks.map(talk => talk.city))];
   return <div className="atlas">
-    <svg viewBox="0 0 660 540" role="group" aria-label="Presentation locations in Europe">
+    <svg viewBox="0 0 660 540" role="group" aria-label={it ? 'Luoghi degli interventi in Europa' : 'Presentation locations in Europe'}>
       <path className="coast" d={land}/>
       {cities.map(city => {
         const [lon,lat,dx,dy] = locations[city];
         const index = talks.findIndex(talk => talk.city === city);
-        return <a key={city} data-city={city} href={'#talk-' + index} aria-label={'Go to ' + city}>
+        const label = it ? italianCity(city) : city;
+        return <a key={city} data-city={city} href={'#talk-' + index} aria-label={(it ? 'Vai a ' : 'Go to ') + label}>
           <g transform={`translate(${(lon + 11) * 20},${(54 - lat) * 27})`}>
             <circle className="city-halo" r="13"/>
             <circle r="6"/>
-            <text x={dx} y={dy} textAnchor={dx < 0 ? 'end' : 'start'}>{city}</text>
+            <text x={dx} y={dy} textAnchor={dx < 0 ? 'end' : 'start'}>{label}</text>
           </g>
         </a>;
       })}
     </svg>
-    <small>Map data from <a href="https://github.com/topojson/world-atlas">Natural Earth via World Atlas</a></small>
+    <small>{it ? 'Dati della mappa da ' : 'Map data from '}<a href="https://github.com/topojson/world-atlas">Natural Earth via World Atlas</a></small>
   </div>;
 }

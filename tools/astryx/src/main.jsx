@@ -14,6 +14,7 @@ import {PrintCV, PrintIndustry} from './cv-print.jsx';
 import {publications} from './publications.mjs';
 import {news} from './news.mjs';
 import archive from '../../../_includes/news-box.html';
+import archiveIt from './news-it.html';
 
 const site = 'https://walterpaci.github.io';
 const mail = 'mailto:walter.paci@unifi.it';
@@ -79,19 +80,28 @@ function Mark({design}) {
   return design === 'rivista' ? <b>wp</b> : design === 'atlante' ? 'WP' : 'Walter Paci';
 }
 
-function Masthead({design, page}) {
+function Languages({page, it}) {
+  const file = (page || 'ombra') + '.html';
+  return <div className="languages" role="group" aria-label={it ? 'Lingua' : 'Language'}>
+    {it ? <a href={'../' + file} hrefLang="en" lang="en" aria-label="English">EN</a> : <span aria-current="true">EN</span>}
+    <span aria-hidden="true">/</span>
+    {it ? <span aria-current="true">IT</span> : <a href={'./it/' + file} hrefLang="it" lang="it" aria-label="Italiano">IT</a>}
+  </div>;
+}
+
+function Masthead({design, page, it}) {
   return <header className="wrap">
     <a className="mark" href={page ? 'ombra.html#profile' : '#profile'}
       aria-label="Walter Paci, home" title="Home">
       <Mark design={design}/>
     </a>
-    <nav aria-label="Main">
+    <nav aria-label={it ? 'Navigazione principale' : 'Main'}>
       {design === 'ombra' ? <>
         <a href="news.html" aria-current={page === 'news' ? 'page' : undefined}>News</a>
-        <a href="publications.html" aria-current={page === 'publications' ? 'page' : undefined}>Publications</a>
-        <a href="talks.html" aria-current={page === 'talks' ? 'page' : undefined}>Talks</a>
+        <a href="publications.html" aria-current={page === 'publications' ? 'page' : undefined}>{it ? 'Pubblicazioni' : 'Publications'}</a>
+        <a href="talks.html" aria-current={page === 'talks' ? 'page' : undefined}>{it ? 'Interventi' : 'Talks'}</a>
         <a href="cv.html" aria-current={page === 'cv' ? 'page' : undefined}>CV</a>
-        <Link href={page ? 'ombra.html#contact' : '#contact'}>Contact</Link>
+        <Link href={page ? 'ombra.html#contact' : '#contact'}>{it ? 'Contatti' : 'Contact'}</Link>
       </> : <>
         <Link href="#work">Work</Link>
         <Link href={site + '/publications/'}>Publications</Link>
@@ -99,7 +109,9 @@ function Masthead({design, page}) {
         <Link href={mail}>Contact <Arrow/></Link>
       </>}
     </nav>
-    {design === 'ombra' && <button id="mode-toggle" type="button" hidden aria-label="Switch to light mode">
+    {design === 'ombra' && <div className="preferences">
+      <Languages page={page} it={it}/>
+      <button id="mode-toggle" type="button" hidden aria-label={it ? 'Passa al tema chiaro' : 'Switch to light mode'}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
         strokeLinecap="round" strokeLinejoin="round" width="21" height="21" aria-hidden="true">
         <g className="sun">
@@ -108,11 +120,13 @@ function Masthead({design, page}) {
         </g>
         <path className="moon" d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z"/>
       </svg>
-    </button>}
+      </button>
+    </div>}
   </header>;
 }
 
-function Bio() {
+function Bio({it}) {
+  if (it) return <p className="bio">Creo dataset per capire quanto i modelli linguistici sappiano leggere tra le righe. Sono borsista di ricerca <Link href="https://www.unifi.it/">all’Università di Firenze</Link>. Per <Link href={fairy}>FairyMinds</Link> sviluppo e valuto strumenti di intelligenza artificiale per scrivere e illustrare libri personalizzati per bambini.</p>;
   return <p className="bio">I build datasets to test how well language models read between the lines. I’m a research fellow at the <Link href={university}>University of Florence</Link>. At <Link href={fairy}>FairyMinds</Link>, I develop and evaluate AI tools for writing and illustrating personalized children’s books.</p>;
 }
 
@@ -123,19 +137,18 @@ function News() {
   </aside>;
 }
 
-const monthYear = new Intl.DateTimeFormat('en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
-
-function NewsBoard() {
+function NewsBoard({it}) {
+  const monthYear = new Intl.DateTimeFormat(it ? 'it' : 'en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
   return <section className="news-board" id="news" aria-labelledby="news-heading">
     <h2 id="news-heading">News</h2>
-    <div className="news-board-track" id="news-updates" role="region" aria-roledescription="carousel"
-      aria-label="News updates" aria-keyshortcuts="ArrowLeft ArrowRight" tabIndex="0">
+    <div className="news-board-track" id="news-updates" role="region" aria-roledescription={it ? 'carosello' : 'carousel'}
+      aria-label={it ? 'Ultime notizie' : 'News updates'} aria-keyshortcuts="ArrowLeft ArrowRight" tabIndex="0">
       {news.map(item => <div className="news-board-entry" key={item.date}>
-        <time dateTime={item.date}>{monthYear.format(new Date(item.date))}</time>
-        <p>{item.summary}</p>
+        <time dateTime={item.date}>{monthYear.format(new Date(item.date)).replace(/^./, c => c.toUpperCase())}</time>
+        <p>{it ? item.summaryIt : item.summary}</p>
       </div>)}
       <div className="news-board-entry news-invitation">
-        <p>Explore the full updates and earlier stories in the <a href="news.html" draggable="false">news archive</a>.</p>
+        <p>{it ? 'Trovi tutti gli aggiornamenti nell’' : 'Explore the full updates and earlier stories in the '}<a href="news.html" draggable="false">{it ? 'archivio delle news' : 'news archive'}</a>.</p>
       </div>
     </div>
     <span className="news-announcement" role="status" aria-atomic="true"/>
@@ -143,12 +156,12 @@ function NewsBoard() {
 }
 
 // Trusted, repository-owned HTML. The static preview runs without Jekyll's emoji plugin.
-function NewsArchive() {
+function NewsArchive({it}) {
   const emoji = {
     austria: '🇦🇹', de: '🇩🇪', es: '🇪🇸', it: '🇮🇹', malta: '🇲🇹', netherlands: '🇳🇱',
     dragon: '🐉', microphone: '🎤', rocket: '🚀', seedling: '🌱', smile: '😄', tada: '🎉', tropical_drink: '🍹',
   };
-  const html = archive.replace('<h2>News</h2>', '<h1>News <i>archive</i></h1>')
+  const html = (it ? archiveIt : archive).replace('<h2>News</h2>', it ? '<h1>Archivio <i>news</i></h1>' : '<h1>News <i>archive</i></h1>')
     .replace(/:([a-z_]+):/g, (original, name) => emoji[name] ?? original);
   return <div className="news-archive" dangerouslySetInnerHTML={{__html: html}}/>;
 }
@@ -230,28 +243,29 @@ function Eco() {
   </>;
 }
 
-function Ombra() {
-  return <><Masthead design="ombra"/>
+function Ombra({it}) {
+  const assets = it ? '../' : '';
+  return <><Masthead design="ombra" it={it}/>
     <main className="wrap">
       <div className="story">
         <section className="intro">
           <div className="chiaroscuro">
             <h1>Walter <i>Paci</i></h1>
-            <img src="ombra.webp" className="night-photo" width="1122" height="1402" alt="Walter Paci"/>
-            <img src="ombra-light.webp" className="day-photo" width="1122" height="1402" alt="Walter Paci"/>
+            <img src={assets + 'ombra.webp'} className="night-photo" width="1122" height="1402" alt="Walter Paci"/>
+            <img src={assets + 'ombra-light.webp'} className="day-photo" width="1122" height="1402" alt="Walter Paci"/>
             <div>
-              <p className="role">Computational linguist in Florence</p>
-              <p className="bio-opening">“It’s getting late.” Is that an observation or a hint to leave?</p>
-              <Bio/>
-              <Link href="#work">Selected publications <Arrow down/></Link>
+              <p className="role">{it ? 'Linguista computazionale a Firenze' : 'Computational linguist in Florence'}</p>
+              <p className="bio-opening">{it ? '«Si è fatto tardi.» Una semplice osservazione o un invito ad andare via?' : '“It’s getting late.” Is that an observation or a hint to leave?'}</p>
+              <Bio it={it}/>
+              <Link href="#work">{it ? 'Pubblicazioni scelte' : 'Selected publications'} <Arrow down/></Link>
             </div>
           </div>
-          <NewsBoard/>
+          <NewsBoard it={it}/>
         </section>
         <div id="work"></div>
-        <Work design="ombra"/>
+        <Work design="ombra" it={it}/>
         <div id="contact"></div>
-        <Contact/>
+        <Contact it={it}/>
       </div>
     </main>
   </>;
@@ -273,20 +287,20 @@ function Indice() {
   </>;
 }
 
-function Work({design}) {
+function Work({design, it}) {
   const publicationsOnly = design === 'ombra';
   const items = publicationsOnly ? ['pretend-not-to-understand', 'teaching-llms', 'impols-evalita', 'exploiting-chatgpt'].map(id => {
     const paper = publications.find(item => item.id === id);
-    return {...paper, type: 'Research', text: paper.summary, source: paper.venue.includes(paper.year) ? paper.venue : paper.venue + ' · ' + paper.year};
+    return {...paper, type: 'Research', text: it ? paper.summaryIt : paper.summary, source: paper.venue.includes(paper.year) ? paper.venue : paper.venue + ' · ' + paper.year};
   }) : work;
   const title = design === 'atlante' ? 'Project index' : 'Selected work';
   const links = <div className="more">
-    <Link href={publicationsOnly ? 'publications.html' : site + '/publications/'}>All publications <Arrow/></Link>
-    <Link href={publicationsOnly ? 'talks.html' : site + '/talks_and_conf/'}>Talks &amp; conferences <Arrow/></Link>
+    <Link href={publicationsOnly ? 'publications.html' : site + '/publications/'}>{it ? 'Tutte le pubblicazioni' : 'All publications'} <Arrow/></Link>
+    <Link href={publicationsOnly ? 'talks.html' : site + '/talks_and_conf/'}>{it ? 'Interventi e conferenze' : 'Talks & conferences'} <Arrow/></Link>
   </div>;
   return <section id={publicationsOnly ? 'work-panel' : 'work'} aria-labelledby="heading">
     <div className="work-head">
-      <h2 id="heading">{publicationsOnly ? <>Selected <i>publications</i></> : title}</h2>
+      <h2 id="heading">{it ? <>Pubblicazioni <i>scelte</i></> : publicationsOnly ? <>Selected <i>publications</i></> : title}</h2>
       {publicationsOnly && links}
       {!publicationsOnly && <fieldset className="filters" aria-label="Filter work">
         {['All', 'Research', 'Industry'].map(name =>
@@ -313,18 +327,18 @@ function Work({design}) {
   </section>;
 }
 
-function Contact() {
+function Contact({it}) {
   return <section id="contact-panel" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
+    <h2 id="contact-title">{it ? 'Contatti' : 'Contact'}</h2>
     <div className="addresses">
       <div>
-        <h3>Academia</h3>
-        <p>Research, teaching and academic collaborations</p>
+        <h3>{it ? 'Università' : 'Academia'}</h3>
+        <p>{it ? 'Ricerca, didattica e collaborazioni accademiche' : 'Research, teaching and academic collaborations'}</p>
         <a href={mail}>walter.paci@unifi.it</a>
       </div>
       <div>
-        <h3>Industry</h3>
-        <p>Professional opportunities and applied AI projects</p>
+        <h3>{it ? 'Aziende' : 'Industry'}</h3>
+        <p>{it ? 'Opportunità professionali e progetti di IA applicata' : 'Professional opportunities and applied AI projects'}</p>
         <a href="mailto:walter.paci@gmail.com">walter.paci@gmail.com</a>
       </div>
     </div>
@@ -365,7 +379,7 @@ function Footer({design, dark}) {
   </footer>;
 }
 
-export function App({design, dark, page}) {
+export function App({design, dark, page, it = false}) {
   if (design === 'print') {
     return <div id="profile"><main className="cv-print">{page === 'industry-print' ? <PrintIndustry/> : <PrintCV/>}</main></div>;
   }
@@ -381,14 +395,14 @@ export function App({design, dark, page}) {
   return <Theme theme={theme} mode={dark ? 'dark' : 'light'}>
     <div id="profile">
       {page ? <>
-        <Masthead design="ombra" page={page}/>
+        <Masthead design="ombra" page={page} it={it}/>
         <main className="wrap archive">
-          {page === 'publications' && <Library/>}
-          {page === 'news' && <NewsArchive/>}
-          {page === 'talks' && <Talks><TalkMap/></Talks>}
-          {page === 'cv' && <Career/>}
+          {page === 'publications' && <Library it={it}/>}
+          {page === 'news' && <NewsArchive it={it}/>}
+          {page === 'talks' && <Talks it={it}><TalkMap it={it}/></Talks>}
+          {page === 'cv' && <Career it={it}/>}
         </main>
-      </> : <Page/>}
+      </> : <Page it={it}/>}
       {design !== 'ombra' && <Footer design={design} dark={dark}/>}
     </div>
   </Theme>;

@@ -13,7 +13,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
 const pagesOnly = process.argv.includes('--pages') || !existsSync(join(root, 'portrait.png'));
 
-await mkdir(output, { recursive: true });
+await mkdir(join(output, 'it'), { recursive: true });
 
 const serverBundle = join(output, 'site.cjs');
 await build({
@@ -54,6 +54,14 @@ const pages = [
 ].filter(([name, design, , accent]) =>
   !pagesOnly || design === 'print' || (accent === 'rame' && name !== 'ombra-rame.html'));
 
+for (const [name, design, dark, accent, page] of pages.slice()) {
+  if (design === 'ombra' && (page || name === 'ombra.html')) {
+    pages.push(['it/' + name, design, dark, accent, page, true]);
+  }
+}
+const enTitles = {publications:'Publications', news:'News archive', talks:'Talks &amp; conferences', cv:'CV', 'cv-print':'Curriculum vitae', 'industry-print':'Industry résumé'};
+const itTitles = {publications:'Pubblicazioni', news:'Archivio news', talks:'Interventi e conferenze', cv:'CV'};
+
 await Promise.all([
   copyFile(join(root, 'src/cv-print.css'), join(output, 'cv-print.css')),
   ...['Walter-Paci-Academic-CV.pdf', 'Walter-Paci-Industry-Resume.pdf'].map(file =>
@@ -72,25 +80,29 @@ await Promise.all([
     .joinChannel(join(root, 'ombra-alpha.png'))
     .webp({quality: 94})
     .toFile(join(output, 'ombra.webp')),
-  ...pages.map(([name, design, dark = false, accent, page]) => writeFile(join(output, name), `<!doctype html>
-<html lang="en" data-design="${design}"${accent ? ` data-accent="${accent}"` : ''}>
+  ...pages.map(([name, design, dark = false, accent, page, it = false]) => {
+    const base = it ? '../' : './';
+    const titles = it ? itTitles : enTitles;
+    return writeFile(join(output, name), `<!doctype html>
+<html lang="${it ? 'it' : 'en'}" data-design="${design}"${accent ? ` data-accent="${accent}"` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="${dark ? 'dark' : 'light'}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${page ? ({publications:'Publications', news:'News archive', talks:'Talks &amp; conferences', cv:'CV', 'cv-print':'Curriculum vitae', 'industry-print':'Industry résumé'})[page] + ' · ' : ''}Walter Paci</title>
-  ${design === 'ombra' ? `<link rel="icon" type="image/png" sizes="96x96" href="./favicon-dark.png?v=rame">
+  <title>${page ? titles[page] + ' · ' : ''}Walter Paci</title>
+  ${design === 'ombra' ? `<link rel="icon" type="image/png" sizes="96x96" href="${base}favicon-dark.png?v=rame">
   <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
-  <script src="./mode.js"></script>` : ''}
-  ${design === 'ombra' && !page ? '<script src="./home-history.js"></script><script defer src="./news-scroll.js"></script><script defer src="./chapters.js"></script>' : ''}
-  ${page === 'publications' ? '<script defer src="./filter.js"></script>' : ''}${design === 'ombra' ? '<script defer src="./reading.js"></script>' : ''}
-  <link rel="stylesheet" href="./site.css">
+  <script src="${base}mode.js"></script>` : ''}
+  ${design === 'ombra' && !page ? `<script src="${base}home-history.js"></script><script defer src="${base}news-scroll.js"></script><script defer src="${base}chapters.js"></script>` : ''}
+  ${page === 'publications' ? `<script defer src="${base}filter.js"></script>` : ''}${design === 'ombra' ? `<script defer src="${base}reading.js"></script>` : ''}
+  <link rel="stylesheet" href="${base}site.css">
   ${design === 'print' ? '<link rel="stylesheet" href="./cv-print.css">' : ''}
   ${design === 'studio' ? '<link rel="preload" href="./landscape.webp" as="image"><style>:root{--studio-image:url(./landscape.webp)}</style>' : ''}
 </head>
-<body><div id="root">${renderToStaticMarkup(createElement(App, {design, dark, page}))}</div></body>
+<body><div id="root">${renderToStaticMarkup(createElement(App, {design, dark, page, it}))}</div></body>
 </html>
-`)),
+`);
+  }),
 ]);
 
 if (!pagesOnly) await Promise.all([
