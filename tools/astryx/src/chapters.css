@@ -1,0 +1,243 @@
+/* The masthead stays in reach while each chapter occupies the reading area. */
+:root[data-design=ombra] {
+  --masthead: 5.2rem;
+}
+[data-design=ombra] :is(#news, #work, #contact) {
+  scroll-margin-top: var(--masthead);
+}
+[data-design=ombra] #profile header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+}
+[data-design=ombra] header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+[data-design=ombra] header nav a { padding-block: .7rem; }
+[data-design=ombra] #profile header [aria-current] {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: inherit;
+}
+.byline { display: none; }
+@media (min-width: 781px) {
+  header:is([data-chapter=contact], [data-chapter=work]) .initials { display: none; }
+  header:is([data-chapter=contact], [data-chapter=work]) .byline { display: inline; }
+}
+[data-design=ombra] #work { padding: 0; }
+[data-design=ombra] #work-panel {
+  padding-block: clamp(3rem, 10vh, 8rem);
+  border-top: 1px solid var(--rule);
+}
+[data-design=ombra] #work-panel .work-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+[data-design=ombra] #work-panel h2 { font-size: clamp(2.35rem, 5.1vw, 4.6rem); line-height: .96; }
+[data-design=ombra] #work-panel h2 i { color: var(--accent); }
+[data-design=ombra] #work-panel .more { padding: 0; border: 0; gap: .75rem 1.4rem; }
+[data-design=ombra] #work-panel .projects li { display: block; }
+[data-design=ombra] #work-panel .source { margin-bottom: 1rem; }
+@media (min-width: 920px) {
+  [data-design=ombra] #work-panel {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 7%;
+    align-items: start;
+  }
+  [data-design=ombra] #work-panel .more { flex-direction: column; align-items: flex-start; }
+  [data-design=ombra] #work-panel .projects li:first-child { padding-top: 0; border: 0; }
+  [data-design=ombra] #work-panel h2 i { display: block; }
+}
+@media (min-width: 920px) and (min-height: 520px) {
+  [data-design=ombra] #work-panel .work-head { position: sticky; top: calc(var(--masthead) + 10vh); }
+}
+@media (max-width: 780px) {
+  :root[data-design=ombra] { --masthead: 4.5rem; }
+}
+/* Direct links skip intermediate chapters and map markers. Wheel steps explicitly opt into smooth scrolling. */
+:root:has(.story[data-overlay]):has(:is(#profile, #news, #work, #contact):target),
+:root:has(.talks-page .talks-list li:target) {
+  scroll-behavior: auto;
+}
+.story[data-overlay] {
+  --travel: clamp(6rem, 14svh, 9rem);
+  display: grid;
+  grid-template-rows: calc(var(--intro-extra) + var(--travel))
+    calc(var(--work-extra) + var(--travel)) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.story[data-overlay] > section {
+  position: sticky;
+  top: var(--masthead);
+  align-self: start;
+  grid-area: 1 / 1 / 4 / 2;
+  opacity: 0;
+  pointer-events: none;
+}
+.story[data-overlay] > .intro { top: calc(var(--masthead) - var(--intro-extra)); }
+.story .intro #news {
+  scroll-margin-top: max(var(--masthead), calc(100svh - var(--news-height, 100svh)));
+}
+.story[data-overlay] #work { grid-area: 2 / 1; height: 0; }
+.story[data-overlay] #contact { grid-area: 3 / 1; height: 0; }
+.story[data-overlay] #work-panel {
+  grid-area: 2 / 1 / 4 / 2;
+  top: calc(var(--masthead) - var(--work-extra));
+  border: none;
+  padding-block: 0;
+}
+.story[data-overlay] #contact-panel {
+  grid-area: 3 / 1 / 4 / 2;
+  top: calc(var(--masthead) - var(--contact-extra));
+}
+#profile .story[data-overlay] .projects {
+  padding-block: max(0px, (100svh - var(--work-top) - var(--first-paper)) / 2)
+    max(0px, (100svh - var(--work-top) - var(--last-paper)) / 2);
+}
+.story[data-overlay] #work-panel .projects li {
+  padding-block: clamp(1.75rem, 5svh, 3.5rem);
+  scroll-margin-top: var(--work-top);
+}
+.story[data-overlay] #work-panel .work-head {
+  position: sticky;
+  top: calc(var(--masthead) + 18svh);
+  z-index: 1;
+}
+@media (max-width: 919px) {
+  .story[data-overlay] #work-panel .work-head {
+    top: var(--masthead);
+    background: var(--paper);
+    padding-block: 1.25rem;
+    gap: 1rem;
+  }
+}
+@media (max-width: 919px) and (min-height: 621px) {
+  .story[data-overlay] .work-head::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 2rem;
+    background: linear-gradient(var(--paper), transparent);
+    pointer-events: none;
+  }
+}
+@media (max-height: 620px) and (max-width: 919px) {
+  .story[data-overlay] #work-panel .work-head { position: static; }
+}
+/* On touchscreens a flick stops at each chapter. Oversized chapters remain readable. */
+@media (pointer: coarse) {
+  :root:has(.story[data-overlay]) { scroll-snap-type: y proximity; }
+  .story[data-overlay]::before {
+    content: "";
+    pointer-events: none;
+    grid-area: 1 / 1;
+    height: calc(100svh - var(--masthead) + var(--intro-extra));
+    scroll-margin-top: var(--masthead);
+  }
+  .story[data-overlay]::before, .story[data-overlay] #work, .story[data-overlay] #contact {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .story[data-overlay] .projects li { scroll-snap-align: center; scroll-snap-stop: always; }
+}
+.story[data-overlay]:not([data-overlay="work"]) #work-panel { translate: 0 1rem; }
+.story[data-overlay]:where([data-ready]) > section {
+  transition: opacity .36s ease-in-out, translate .44s ease-out;
+}
+.story[data-overlay="intro"] > .intro,
+.story[data-overlay="work"] #work-panel,
+.story[data-overlay="contact"] #contact-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: .14s;
+  transition-duration: .5s;
+}
+.story[data-overlay]:not([data-ready]) > section { transition: none; }
+@keyframes ombra-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes reading-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes paper-focus {
+  0%, 100% { opacity: .12; }
+  20%, 80% { opacity: .4; }
+  38%, 62% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The document remains the sole vertical scroller, including on touch and keyboard. */
+  :root[data-design=ombra][data-mode] { scrollbar-width: none; }
+  [data-design=ombra] header::after { transition: transform .42s ease; }
+  [data-design=ombra] .archive .career-section {
+    scroll-margin-top: var(--masthead);
+  }
+  /* Soften the edges of the reading area without covering links or controls. */
+  [data-design=ombra] header::before,
+  [data-design=ombra] #profile::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset-inline: 0;
+    height: clamp(1.25rem, 6svh, 4rem);
+    z-index: 2;
+  }
+  [data-design=ombra] header::before {
+    top: var(--masthead);
+    background: linear-gradient(var(--paper), transparent);
+  }
+  [data-design=ombra] header:has(+ .archive)::before { height: 1.65rem; }
+  [data-design=ombra] #profile::after {
+    bottom: 0;
+    background: linear-gradient(transparent, var(--paper));
+  }
+  /* Local files also fade in when a cross-document transition is unavailable. */
+  [data-design=ombra] #profile main { animation: ombra-in .44s ease-in-out; }
+  [data-design=ombra]:active-view-transition #profile main { animation: none; }
+  [data-design=ombra]::view-transition-group(root) { animation-duration: .44s; }
+  @supports (animation-timeline: view()) {
+    [data-design=ombra] header:has(+ .archive)::after {
+      animation: reading-line linear both;
+      animation-timeline: scroll(root);
+    }
+    .story[data-overlay] .projects li:not(:focus-within) {
+      animation: paper-focus linear both;
+      animation-timeline: view(block var(--work-top) 0px);
+    }
+  }
+}
+
+#profile .chiaroscuro .day-photo,
+[data-mode=light] #profile .chiaroscuro .night-photo { display: none; }
+[data-mode=light] #profile .chiaroscuro .day-photo {
+  display: block;
+  filter: none;
+}
+@media (max-width: 520px) {
+  [data-design=ombra] #profile header { gap: .35rem; }
+  [data-design=ombra] #profile header .mark {
+    display: block;
+    font-size: 1.25rem;
+    padding-block: .5rem;
+    margin-right: .55rem;
+  }
+  [data-design=ombra] header nav { flex: 1; justify-content: space-between; gap: .35rem; }
+  [data-design=ombra] header nav a { font-size: clamp(.74rem, 3.2vw, .9rem); }
+}
+@media (max-width: 355px) {
+  [data-design=ombra] #profile header { gap: .2rem; }
+  [data-design=ombra] #profile header .mark { margin-right: .25rem; }
+  [data-design=ombra] header nav { gap: .2rem; }
+  [data-design=ombra] header nav a { font-size: .7rem; }
+  #mode-toggle:not([hidden]) { width: 2rem; }
+}

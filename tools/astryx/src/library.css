@@ -1,0 +1,220 @@
+[data-design=ombra] #profile .archive { padding: clamp(2.5rem, 6vw, 6rem) 0; }
+#profile .archive h1 {
+  font-size: clamp(2.7rem, 8.5vw, 7.5rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.archive h1 i, .paper-venue, .papers summary { color: var(--accent); }
+.archive :is(button, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+[data-design=ombra] #profile .archive:has(.talks-page, .news-archive, .publications-page) { padding-block: 0; }
+#profile .archive :is(.news-archive, .publications-heading) h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+}
+#profile :is(.news-archive h1, .publications-heading) {
+  padding-block: 1.4rem 1.6rem;
+  background: var(--paper);
+}
+/* The imported news timeline nests its heading inside #news-box .news-content. */
+[data-pinned] :is(.news-content h1, .publications-heading) {
+  position: sticky;
+  top: var(--masthead);
+  z-index: 1;
+}
+[data-pinned] :is(.news-content, .papers:has(li:not([hidden]))) {
+  padding-bottom: max(0px, 100svh - var(--reading-top) - var(--reading-last));
+}
+.news-archive .news-item, .papers li { scroll-margin-top: var(--reading-top, var(--masthead)); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pinned] :is(.news-content h1, .publications-heading)::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: clamp(1.4rem, 4svh, 2.4rem);
+    background: linear-gradient(var(--paper), transparent);
+    pointer-events: none;
+  }
+  [data-pinned] :is(.news-item, .papers li) { transition: opacity .42s ease-in-out; }
+  [data-pinned] :is(.news-item, .papers li):not([aria-current], :focus-within) { opacity: .58; }
+}
+.publications-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55rem 5%;
+}
+.facets:not([hidden]) {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  display: grid;
+  grid-template-columns: 4.6rem 1fr 1.35fr auto;
+  gap: clamp(.8rem, 2vw, 2rem);
+  align-items: flex-end;
+}
+.facets label { display: grid; gap: .3rem; min-width: 0; color: var(--bio); }
+.facets select, .facets button {
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  border: none;
+  padding: .5rem 0;
+  min-width: 0;
+  cursor: pointer;
+}
+.facets select { border-bottom: 1px solid var(--accent); width: 100%; text-overflow: ellipsis; }
+.facets button { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+#profile .result-count { grid-column: 1; color: var(--bio); font-size: .9rem; }
+.papers { list-style: none; padding: 0; margin: 0; }
+.papers li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 5%;
+  padding-block: 2.2rem;
+  border-top: 1px solid var(--rule);
+}
+#profile .papers .paper-venue { color: var(--accent); }
+.paper-venue time { display: block; font-size: 1.2rem; margin-bottom: .45rem; }
+#profile .papers h2 { font-size: clamp(1.55rem, 2.6vw, 2.4rem); }
+#profile .papers .authors { margin-block: .9rem; color: var(--bio); }
+.papers summary { cursor: pointer; list-style: none; width: fit-content; }
+.papers summary::-webkit-details-marker { display: none; }
+.papers summary::before { content: '+'; display: inline-block; width: 1.25rem; }
+.papers details[open] summary::before { content: '−'; }
+#profile .papers details p { margin-top: .8rem; max-width: 61ch; }
+.paper-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.4rem; }
+#profile .paper-links a { text-decoration: underline; text-underline-offset: .25em; }
+.talks-page { --talks-top: calc(var(--masthead) + 10rem); --talks-list-top: var(--talks-top); }
+.talks-heading {
+  position: sticky;
+  top: var(--masthead);
+  padding-block: 1.4rem 1.6rem;
+  background: var(--paper);
+  z-index: 2;
+}
+#profile .talks-heading h1 { font-size: clamp(2.5rem, 5.2vw, 4.8rem); }
+#profile .talks-heading .career-intro { margin-top: .75rem !important; max-width: 85ch; text-wrap: pretty; }
+.talks-heading::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 100% 48% auto 0;
+  height: 1.5rem;
+  background: linear-gradient(var(--paper), transparent);
+}
+.talks-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  align-items: start;
+  column-gap: 6%;
+  margin-top: 0;
+}
+.talks-layout .talks-list { margin-top: 0; }
+.talks-stream { padding-bottom: max(0px, calc(100svh - var(--talks-list-top) - var(--talks-last, 14rem) - 7rem)); }
+#profile .talks-stream .career-source { margin: 0 !important; min-height: 7rem; padding-top: 1.25rem; }
+.talks-layout .talks-list li { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.talks-layout .talks-meta { flex-flow: row wrap; gap: .4rem 1rem; }
+.talks-page .talks-list li { scroll-margin-top: var(--talks-list-top); }
+.atlas {
+  --map-height: min(60svh, calc(100svh - var(--talks-top) - 5rem));
+  grid-area: 1 / 2;
+  position: sticky;
+  top: var(--talks-top);
+  background: var(--paper);
+  z-index: 1;
+}
+.atlas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: var(--map-height);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+}
+.atlas .coast { fill: color-mix(in srgb, var(--accent) 12%, var(--paper)); stroke: var(--rule); stroke-width: .8; }
+.atlas text { fill: var(--ink); font: 600 21px var(--body); }
+.atlas circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.atlas .city-halo {
+  fill-opacity: .22;
+  stroke: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+#profile .atlas a[aria-current] { text-decoration: none; }
+.atlas a[aria-current] .city-halo { opacity: 1; }
+.atlas a[aria-current] text {
+  fill: var(--accent);
+  font-weight: 750;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas .city-halo { transition: opacity .38s ease; }
+  .atlas text { transition: fill .38s ease; }
+}
+.atlas a:is(:hover, :focus) text { fill: var(--accent); text-decoration: underline; }
+.atlas small { display: block; color: var(--bio); padding-top: .75rem; }
+.atlas small a { text-decoration: underline !important; }
+.talks-page:not([data-pinned]) .talks-list li:target { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+@media (max-width: 700px) {
+  .talks-page { --talks-list-top: calc(var(--talks-top) + 15rem); }
+  .talks-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--talks-atlas, 15rem) auto; gap: 0; }
+  .atlas { --map-height: clamp(6rem, 27svh, 16rem); grid-area: 1 / 1 / 3 / 2; width: 100%; }
+  .atlas text { font-size: 22px; }
+  .talks-stream { grid-area: 2 / 1; }
+  /* The fade belongs at the top of the list, below the entire map. */
+  .talks-heading::after { display: none; }
+  .atlas::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1.5rem;
+    background: linear-gradient(var(--paper), transparent);
+  }
+  #profile .talks-heading h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+  #profile .talks-heading .career-intro { display: none; }
+  .talks-heading { padding-block: 1rem; }
+  .atlas small { font-size: .72rem; padding-bottom: .5rem; }
+}
+@media (max-height: 580px) {
+  .talks-heading { padding-block: .65rem; }
+  #profile .talks-heading h1 { font-size: 2rem; }
+  #profile .talks-heading .career-intro { display: none; }
+  .atlas { --map-height: calc(100svh - var(--talks-top) - 5rem); }
+  .atlas small { font-size: .65rem; }
+}
+@media (max-height: 580px) and (max-width: 700px) {
+  .atlas { --map-height: clamp(4.5rem, 22svh, 8rem); }
+}
+/* Without measurements the map and heading stay in normal flow. */
+.talks-page:not([data-pinned]) :is(.talks-heading, .atlas) {
+  position: static;
+  width: auto;
+  max-height: none;
+}
+.talks-page:not([data-pinned]) .talks-list li { scroll-margin-top: var(--masthead); }
+.talks-page:not([data-pinned]) .talks-stream { padding-bottom: 0; }
+.talks-page:not([data-pinned]) :is(.talks-heading, .atlas)::after { display: none; }
+@media (max-width: 700px) {
+  .talks-page:not([data-pinned]) .talks-layout { display: block; }
+}
+@media (max-width: 800px) {
+  .papers li:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  #profile .archive :is(.news-archive, .publications-heading) h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+  #profile :is(.news-archive h1, .publications-heading) { padding-block: 1rem; }
+  .publications-heading { grid-template-columns: auto 1fr; align-items: baseline; gap: .85rem .5rem; }
+  #profile .result-count { grid-area: 1 / 2; text-align: right; font-size: .8rem; }
+  .facets:not([hidden]) {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: 3.5rem 1.25fr 1fr auto;
+    gap: .65rem;
+    font-size: .82rem;
+  }
+}
+@media (max-height: 520px) {
+  #profile .archive :is(.news-archive, .publications-heading) h1 { font-size: 2rem; }
+  #profile :is(.news-archive h1, .publications-heading) { padding-block: .65rem; }
+  .facets:not([hidden]) { font-size: .8rem; }
+}

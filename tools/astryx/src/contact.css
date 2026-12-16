@@ -1,0 +1,56 @@
+#contact-panel {
+  min-height: calc(100svh - var(--masthead));
+  display: grid;
+  align-content: center;
+  padding-block: clamp(2rem, 7svh, 6rem);
+  row-gap: clamp(2.5rem, 8svh, 6rem);
+}
+#profile #contact-title {
+  font-size: clamp(4rem, 8.5vw, 7.6rem);
+  line-height: .95;
+}
+.addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6%;
+}
+.addresses > div {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: .85rem;
+}
+#profile .addresses h3 {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  font-style: italic;
+}
+#profile .addresses p { color: var(--bio); text-wrap: balance; }
+#profile .addresses a {
+  font-size: clamp(1.1rem, 1.6vw, 1.42rem);
+  color: var(--accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem clamp(1rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(1rem, 3svh, 2rem);
+  font-size: .96rem;
+}
+#profile .profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 2.75rem;
+  font-weight: 650;
+}
+#profile .profiles a svg { width: 1.15em; height: 1.15em; transform: none; }
+#profile .profiles a:focus-visible { color: var(--accent); }
+@media (max-width: 700px) {
+  #contact-panel { row-gap: clamp(2rem, 5svh, 3rem); }
+  .addresses { grid-template-columns: 1fr; row-gap: 2rem; }
+  .addresses > div { gap: .5rem; }
+  .profiles { font-size: clamp(.79rem, 3.5vw, .95rem); column-gap: 4vw; }
+}

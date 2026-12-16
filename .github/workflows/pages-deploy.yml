@@ -1,64 +1,51 @@
-name: "Build and Deploy"
+name: Publish personal site
+
 on:
   push:
-    branches:
-      - main
-    paths-ignore:
-      - .gitignore
-      - README.md
-      - LICENSE
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write # Changed from read to write
-  pages: write
-  id-token: write
+  contents: read
+  pages: read
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false # Changed from true to false
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
-
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
-          ruby-version: 3.3
-          bundler-cache: true
-
-      - name: Build site
-        run: |
-          bundle install
-          bundle exec jekyll build
-        env:
-          JEKYLL_ENV: "development"
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+          node-version: 24
+      - uses: actions/configure-pages@v5
+      - name: Install dependencies
+        working-directory: tools/astryx
+        run: npm ci --no-fund --no-audit
+      - name: Render and verify public files
+        working-directory: tools/astryx
+        run: npm run build:pages
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: "_site"
+          path: tools/astryx/pages
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

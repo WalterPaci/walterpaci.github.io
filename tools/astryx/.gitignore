@@ -1,0 +1,11 @@
+/dist/
+/pages/
+__pycache__/
+/CV_Walter_Paci.pdf
+/output/cv-review.md
+/output/pdf/*.docx
+/landscape.png
+/portrait.png
+/indice.webp
+/node_modules/
+!package-lock.json

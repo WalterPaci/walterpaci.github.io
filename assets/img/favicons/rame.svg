@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64">
+  <style>
+    .ground { fill: #f8f3eb }
+    .blade { stroke: #994412 }
+    .core { stroke: #ffcd8b }
+    .metal { fill: #32201a }
+    .band { fill: #c37942 }
+    @media (prefers-color-scheme: dark) {
+      .ground { fill: #160e0a }
+      .blade { stroke: #e28a41 }
+      .core { stroke: #fff3da }
+      .metal { fill: #fff3e5 }
+      .band { fill: #d09055 }
+    }
+  </style>
+  <rect class="ground" width="64" height="64" rx="14"/>
+  <g transform="rotate(45 32 32)">
+    <g fill="none" stroke-linecap="round">
+      <path class="blade" stroke-width="20" opacity=".08" d="M32 5V38"/>
+      <path class="blade" stroke-width="14" opacity=".2" d="M32 4V38"/>
+      <path class="blade" stroke-width="8" d="M32 3V38"/>
+      <path class="core" stroke-width="3.5" d="M32 3V38"/>
+    </g>
+    <rect class="metal" x="27" y="40" width="10" height="21" rx="2"/>
+    <path class="metal" d="M24 37h16l-3 6H27z"/>
+    <path class="ground" d="M27 43h10v3H27zm0 8 10-3v3l-10 3zm0 5 10-3v3l-10 3z"/>
+    <rect class="band" x="26" y="58" width="12" height="3" rx="1"/>
+  </g>
+</svg>

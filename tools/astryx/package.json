@@ -1,0 +1,28 @@
+{
+  "name": "walter-paci-previews",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:pages": "node build.mjs --pages && node static.test.mjs --pages && node pages.mjs && node pages.test.mjs",
+    "astryx": "astryx",
+    "test": "node static.test.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astryxdesign/cli": "0.7.25",
+    "@astryxdesign/core": "0.7.25",
+    "@astryxdesign/theme-matcha": "0.7.25",
+    "@astryxdesign/theme-neutral": "0.7.25",
+    "@astryxdesign/theme-stone": "0.7.25",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/bodoni-moda": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/spectral": "5.3.1",
+    "@stylexjs/stylex": "0.19.2",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "private": true
+}

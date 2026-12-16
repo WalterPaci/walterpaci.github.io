@@ -1,0 +1,44 @@
+.career-intro { max-width: 62ch; margin-top: 1.5rem !important; line-height: 1.6; }
+.career-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+  margin-top: 2rem;
+  max-width: 62rem;
+}
+.career-downloads > div {
+  border-top: 1px solid var(--accent);
+  padding-top: 1rem;
+}
+#profile .career-downloads a,
+#profile .career-source a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+#profile .career-downloads a { font-weight: 650; }
+#profile .career-downloads p { margin-top: .5rem; color: var(--bio); }
+.career-section { margin-top: clamp(3rem, 6vw, 5rem); }
+#profile .career-section h2 { margin-bottom: 1.3rem; }
+.career-timeline, .talks-list { list-style: none; padding: 0; margin: 0; }
+.career-timeline li, .talks-list li {
+  display: grid;
+  grid-template-columns: minmax(9rem, 24%) minmax(0, 1fr);
+  gap: 5%;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
+}
+.career-period, .talks-meta { color: var(--accent); font-weight: 650; }
+#profile .career-datasets { margin-top: 1.4rem; }
+#profile .career-datasets p { max-width: 65ch; line-height: 1.5; }
+#profile .career-datasets a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+#profile .career-timeline h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+#profile .career-organisation, #profile .career-detail, #profile .talks-venue { margin-top: .45rem; line-height: 1.55; }
+#profile .career-detail, #profile .talks-venue { max-width: 65ch; }
+.talks-list { margin-top: 2rem; }
+.talks-meta { display: flex; flex-direction: column; gap: .3rem; }
+#profile .talks-type { font-size: .9rem; color: var(--accent); margin-bottom: .45rem; }
+#profile .talks-list h2 { font-size: clamp(1.35rem, 2.2vw, 2rem); letter-spacing: -.015em; line-height: 1.2; }
+#profile .talks-list h2 a:hover { color: var(--accent); }
+.career-source { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+@media (max-width: 700px) {
+  .career-downloads { grid-template-columns: minmax(0, 1fr); }
+  .career-timeline li, .talks-list li { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .talks-meta { flex-direction: row; gap: 1rem; flex-wrap: wrap; }
+}
