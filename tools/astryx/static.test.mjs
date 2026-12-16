@@ -400,6 +400,22 @@ test('The archive renders all records and filter metadata before JavaScript runs
   }
 });
 
+test('Both publication archives disclose the same complete abstracts in their original language', async () => {
+  for (const prefix of ['', 'it/']) {
+    const html = await readFile(new URL('./dist/' + prefix + 'publications.html', import.meta.url), 'utf8');
+    for (const paper of publications) {
+      const entry = html.split('id="' + paper.id + '"')[1].split('</li>')[0];
+      const disclosure = entry.match(/<details><summary>Abstract<\/summary><p lang="(\w+)">(.*?)<\/p><\/details>/s);
+      assert.ok(disclosure, paper.id);
+      assert.equal(disclosure[1], paper.abstractLang);
+      const text = disclosure[2].replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+      assert.equal(text, paper.abstract);
+      assert.notEqual(text, paper.summary);
+      assert.notEqual(text, paper.summaryIt);
+    }
+  }
+});
+
 test('Both archives preserve author order, highlight Walter and link documented collaborators', async () => {
   for (const prefix of ['', 'it/']) {
     const read = page => readFile(new URL('./dist/' + prefix + page + '.html', import.meta.url), 'utf8');

@@ -90,13 +90,28 @@
   color: var(--accent);
   text-decoration-color: currentColor;
 }
-.papers summary { cursor: pointer; list-style: none; width: fit-content; }
+.papers summary { cursor: pointer; list-style: none; width: fit-content; position: relative; padding-left: 1.25rem; }
 .papers summary::-webkit-details-marker { display: none; }
-.papers summary::before { content: '+'; display: inline-block; width: 1.25rem; }
-.papers details[open] summary::before { content: '−'; }
-#profile .papers details p { margin-top: .8rem; max-width: 61ch; }
+.papers summary::before, .papers summary::after {
+  content: ''; position: absolute; left: .1rem; top: .7em;
+  width: .65rem; height: 1px; background: currentColor;
+}
+.papers summary::after { transform: rotate(90deg); }
+.papers details[open] summary::after { transform: rotate(0); }
+#profile .papers details p { margin-top: .8rem; max-width: 61ch; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .papers summary::after { transition: transform 200ms ease; }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .papers details { interpolate-size: allow-keywords; }
+    .papers details::details-content {
+      height: 0; overflow: clip; opacity: 0;
+      transition: height 260ms ease, opacity 200ms ease, content-visibility 260ms allow-discrete;
+    }
+    .papers details[open]::details-content { height: auto; opacity: 1; }
+  }
+}
 .paper-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.4rem; }
-#profile .paper-links a { text-decoration: underline; text-underline-offset: .25em; }
+#profile .paper-links a, #profile .papers details a { text-decoration: underline; text-underline-offset: .25em; }
 .talks-page { --talks-top: calc(var(--masthead) + 10rem); --talks-list-top: var(--talks-top); }
 .talks-heading {
   position: sticky;

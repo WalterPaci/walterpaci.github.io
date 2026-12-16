@@ -42,8 +42,10 @@ export function Library({it = false}) {
           <h2><a href={paper.url}>{paper.title}</a></h2>
           <p className="authors"><Contributors names={paper.authors.split(', ')}/></p>
           <details>
-            <summary>{it ? 'Sintesi della ricerca' : 'Research summary'}</summary>
-            <p>{it ? paper.summaryIt : paper.summary}</p>
+            <summary>Abstract</summary>
+            <p lang={paper.abstractLang}>{paper.abstract.split(/(https:\/\/\S+)/).map((part, i) =>
+              part.startsWith('https://') ? <a key={i} href={part}>{part}</a> : part
+            )}</p>
           </details>
           <div className="paper-links">
             <a href={paper.url}>{it ? 'Scheda della pubblicazione' : 'Publication record'}</a>
