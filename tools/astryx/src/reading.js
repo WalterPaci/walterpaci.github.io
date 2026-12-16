@@ -50,6 +50,26 @@
     }
 
     archive.dataset.pinned = '';
+    if (talks) {
+      const stream = talks.querySelector('.talks-stream');
+      let destination;
+      archive.addEventListener('click', async event => {
+        const link = event.target.closest('.atlas a[data-city]');
+        if (!link || !stream.getAnimations || reduced.matches || event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const hash = link.getAttribute('href');
+        if (!hash?.startsWith('#') || !document.getElementById(hash.slice(1))) return;
+        event.preventDefault();
+        // A second click during the fade changes only the destination.
+        destination = hash;
+        if (talks.hasAttribute('data-city-transition')) return;
+        talks.dataset.cityTransition = '';
+        await Promise.allSettled(stream.getAnimations().map(animation => animation.finished));
+        // Use the same fragment and scroll margin as the native keyboard/no-script link.
+        location.assign(destination);
+        delete talks.dataset.cityTransition;
+      });
+    }
     const observer = new ResizeObserver(fit);
     // Filtering or expanding a summary can change which paper ends the list and its height.
     const watchedRows = papers ? rows : rows.slice(-1);

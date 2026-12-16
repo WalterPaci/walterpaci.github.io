@@ -307,8 +307,8 @@ for (const name of pagesOnly ? ['ombra'] : ['index', 'atlante', 'studio', ...dar
       assert.match(html, /<button id="mode-toggle"[^>]+hidden/);
       assert.doesNotMatch(html, /<details|<summary|work-filter|AI-powered creative workflows/);
       assert.match(html, /Selected publications/);
-      assert.match(html, /AI Expert at/);
-      assert.match(html, /class="bio"[^]*?Unveiling[^<]*?butterflies/);
+      assert.match(html, /class="bio"[^]*?datasets[^]*?language models[^]*?University of Florence[^]*?FairyMinds[^]*?illustrating personalized children’s books/);
+      assert.match(html, /aria-label="Walter Paci, home"/);
       const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
       assert.match(nav, /href="news.html">News<\/a>/);
       assert.match(nav, /href="publications.html">Publications<\/a>/);
@@ -527,7 +527,9 @@ test('Ombra keeps its palette and lightsaber in sync across system changes, clic
       '#mode-toggle': button, '[data-astryx-theme]': theme,
     };
     const system = {matches: false, addEventListener(event, callback) { this[event] = callback; }};
+    const events = {};
     runInNewContext(script, {
+      window: {addEventListener: (name, handler) => { events[name] = handler; }},
       document: {
         documentElement: root,
         querySelector: selector => nodes[selector],
@@ -544,9 +546,13 @@ test('Ombra keeps its palette and lightsaber in sync across system changes, clic
       assert.equal(button.hidden, false);
       assert.equal(button['aria-label'], mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
-    return {system, button, check};
+    return {system, button, check, events, root};
   }
   const page = load();
+  page.events.pagereveal({viewTransition: null});
+  assert.equal(page.root.dataset.crossfade, undefined);
+  page.events.pagereveal({viewTransition: {}});
+  assert.equal(page.root.dataset.crossfade, '', 'Keep the fallback off after a native page transition');
   page.check('light');
   page.system.matches = true;
   page.system.change();
@@ -705,9 +711,10 @@ test('Talks wheel stops and keyboard focus account for the pinned title and map'
     removeAttribute(name) { delete this.attrs[name]; },
   }));
   const atlas = {offsetHeight: 240, querySelectorAll: () => cities};
+  const stream = {};
   const talks = {
     style, dataset: {},
-    querySelector: key => key === '.talks-heading' ? {offsetHeight: 120} : key === '.atlas' ? atlas : rows.at(-1),
+    querySelector: key => key === '.talks-heading' ? {offsetHeight: 120} : key === '.atlas' ? atlas : stream,
     querySelectorAll: () => rows,
     addEventListener: (name, fn) => { listeners[name] = fn; },
   };
@@ -746,6 +753,28 @@ test('Talks wheel stops and keyboard focus account for the pinned title and map'
   context.scrollY = 800;
   listeners.focusin({target: {closest: () => rows[0], getBoundingClientRect: () => ({top: 100, bottom: 130})}});
   assert.equal(context.scrollY, 444, 'A focused talk link is revealed below the pinned reading area');
+
+  const visits = [];
+  let finish;
+  const finished = new Promise(resolve => { finish = resolve; });
+  stream.getAnimations = () => [{finished}];
+  talks.hasAttribute = () => 'cityTransition' in talks.dataset;
+  context.location = {assign: hash => visits.push(hash)};
+  context.document.getElementById = id => rows[Number(id.slice(5))];
+  function choose(index, options) {
+    return listeners.click({button: 0, target: {closest: () => ({getAttribute: () => '#talk-' + index})},
+      preventDefault() {}, ...options});
+  }
+  await choose(1, {ctrlKey: true, preventDefault: assert.fail});
+  assert.equal(talks.dataset.cityTransition, undefined);
+  const first = choose(0);
+  assert.equal(talks.dataset.cityTransition, '');
+  await choose(1);
+  assert.deepEqual(visits, []);
+  finish();
+  await first;
+  assert.deepEqual(visits, ['#talk-1'], 'Finish fading before jumping directly to the last city selected');
+  assert.equal(talks.dataset.cityTransition, undefined);
 });
 
 async function archiveFixture(page) {

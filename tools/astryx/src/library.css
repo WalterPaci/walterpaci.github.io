@@ -150,6 +150,8 @@
   stroke-width: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .talks-stream { transition: opacity .2s ease-in-out; }
+  .talks-page[data-city-transition] .talks-stream { opacity: 0; }
   .atlas .city-halo { transition: opacity .38s ease; }
   .atlas text { transition: fill .38s ease; }
 }

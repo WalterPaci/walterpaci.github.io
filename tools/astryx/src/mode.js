@@ -1,6 +1,10 @@
 // Resolve the palette before loading the stylesheet. The static fallback is dark.
 (() => {
   const root = document.documentElement;
+  // Remember how this document entered, including after :active-view-transition ends.
+  window.addEventListener('pagereveal', event => {
+    if (event.viewTransition) root.dataset.crossfade = '';
+  });
   const system = matchMedia('(prefers-color-scheme: dark)');
   const icon = document.querySelector('link[rel="icon"]');
   const scheme = document.querySelector('meta[name="color-scheme"]');

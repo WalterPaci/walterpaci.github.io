@@ -20,6 +20,7 @@
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
 }
+[data-design=ombra] header:has(+ .archive .talks-page)::after { content: none; }
 [data-design=ombra] header nav a { padding-block: .7rem; }
 [data-design=ombra] #profile header [aria-current] {
   color: var(--accent);
@@ -29,7 +30,10 @@
 .byline { display: none; }
 @media (min-width: 781px) {
   header:is([data-chapter=contact], [data-chapter=work]) .initials { display: none; }
-  header:is([data-chapter=contact], [data-chapter=work]) .byline { display: inline; }
+  header:is([data-chapter=contact], [data-chapter=work]) .byline { display: inline; white-space: nowrap; }
+}
+@media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
+  .byline span { animation: ombra-in .14s ease-out calc(.08s + var(--letter) * .065s) backwards; }
 }
 [data-design=ombra] #work { padding: 0; }
 [data-design=ombra] #work-panel {
@@ -201,9 +205,8 @@
     bottom: 0;
     background: linear-gradient(transparent, var(--paper));
   }
-  /* Local files also fade in when a cross-document transition is unavailable. */
-  [data-design=ombra] #profile main { animation: ombra-in .44s ease-in-out; }
-  [data-design=ombra]:active-view-transition #profile main { animation: none; }
+  /* The fallback must stay off even after the browser finishes the crossfade. */
+  [data-design=ombra][data-mode]:not([data-crossfade]) #profile main { animation: ombra-in .44s ease-in-out; }
   [data-design=ombra]::view-transition-group(root) { animation-duration: .44s; }
   @supports (animation-timeline: view()) {
     [data-design=ombra] header:has(+ .archive)::after {
