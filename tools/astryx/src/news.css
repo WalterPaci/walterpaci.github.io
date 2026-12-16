@@ -105,10 +105,26 @@
   .intro .chiaroscuro { padding-block: 1rem 1.5rem; }
   .news-archive .news-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
-@media (min-width: 781px) and (max-height: 820px) {
+/* Leave room for the translated bio and news without adding a wheel stop. */
+@media (min-width: 781px) {
+  #profile .intro .chiaroscuro .bio { max-width: 55ch; }
+}
+@media (min-width: 781px) and (max-height: 920px) {
   #profile .intro .chiaroscuro h1 { font-size: min(10.3vw, 15svh, 9rem); }
   #profile .intro .chiaroscuro img { max-width: 42svh; }
   #profile .intro .chiaroscuro .role { margin-block: 1.2rem .75rem; }
   #profile .intro .chiaroscuro .bio { margin-bottom: 1rem; }
   .intro .chiaroscuro { padding-block: 1rem; }
+}
+@media (min-width: 781px) and (max-height: 740px) {
+  #profile .intro .chiaroscuro h1 { font-size: min(10.3vw, 13svh); }
+  #profile .intro .chiaroscuro .role { margin-block: .85rem .5rem; }
+  #profile .story .news-board { padding-block: .75rem 1rem; }
+  .intro .chiaroscuro { padding-block: .75rem; }
+}
+@media (max-width: 780px) and (max-height: 860px) {
+  .intro .chiaroscuro { padding-block: .75rem 1rem; }
+  #profile .intro .chiaroscuro img { max-width: 16svh; }
+  #profile .intro .chiaroscuro .role { margin-block: .75rem; }
+  #profile .intro .chiaroscuro .bio { margin-bottom: 1rem; line-height: 1.42; }
 }

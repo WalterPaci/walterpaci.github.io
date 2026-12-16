@@ -126,8 +126,8 @@ function Masthead({design, page, it}) {
 }
 
 function Bio({it}) {
-  if (it) return <p className="bio">Creo dataset per capire quanto i modelli linguistici sappiano leggere tra le righe. Sono borsista di ricerca <Link href="https://www.unifi.it/">all’Università di Firenze</Link>. Per <Link href={fairy}>FairyMinds</Link> sviluppo e valuto strumenti di intelligenza artificiale per scrivere e illustrare libri personalizzati per bambini.</p>;
-  return <p className="bio">I build datasets to test how well language models read between the lines. I’m a research fellow at the <Link href={university}>University of Florence</Link>. At <Link href={fairy}>FairyMinds</Link>, I develop and evaluate AI tools for writing and illustrating personalized children’s books.</p>;
+  if (it) return <p className="bio">Creo dataset per capire come i modelli linguistici interpretano i contenuti impliciti, soprattutto quelli usati per manipolare chi ascolta. Sono borsista di ricerca <Link href="https://www.unifi.it/">all’Università di Firenze</Link>. Per <Link href={fairy}>FairyMinds</Link> sviluppo e valuto sistemi di IA che scrivono e illustrano libri personalizzati per bambini.</p>;
+  return <p className="bio">I build datasets to test how language models interpret implicit meaning, especially when speakers use it to manipulate their audience. I’m a research fellow at the <Link href={university}>University of Florence</Link>. At <Link href={fairy}>FairyMinds</Link>, I develop and evaluate AI tools for writing and illustrating personalized children’s books.</p>;
 }
 
 function News() {
@@ -255,7 +255,7 @@ function Ombra({it}) {
             <img src={assets + 'ombra-light.webp'} className="day-photo" width="1122" height="1402" alt="Walter Paci"/>
             <div>
               <p className="role">{it ? 'Linguista computazionale a Firenze' : 'Computational linguist in Florence'}</p>
-              <p className="bio-opening">{it ? '«Si è fatto tardi.» Una semplice osservazione o un invito ad andare via?' : '“It’s getting late.” Is that an observation or a hint to leave?'}</p>
+              <p className="bio-opening">{it ? '«Perché hai cambiato idea?» Chi ha detto che l’ho cambiata?' : '“Why did you change your mind?” Who said I did?'}</p>
               <Bio it={it}/>
               <Link href="#work">{it ? 'Pubblicazioni scelte' : 'Selected publications'} <Arrow down/></Link>
             </div>
