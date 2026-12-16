@@ -44,7 +44,7 @@ test('Only production pages and public downloads are available', async () => {
 
 test('Italian pages preserve the full archive, original titles, data and downloads', async () => {
   const home = await read('it/index.html');
-  assert.match(home, /«Perché hai cambiato idea\?» Chi ha detto che l’ho cambiata\?/);
+  assert.ok(home.includes('<div class="bio-opening"><p>— <em>Quando</em> l’IA scriverà meglio di noi?</p><p>— Hai saltato il <em>«se»</em>.</p></div>'));
   assert.match(home, /class="bio">[^<]*impliciti[^<]*manipolare chi ascolta/);
   assert.match(home, /borsista di ricerca/);
   assert.match(home, /Pubblicazioni scelte/);

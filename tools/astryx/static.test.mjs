@@ -307,7 +307,7 @@ for (const name of pagesOnly ? ['ombra'] : ['index', 'atlante', 'studio', ...dar
       assert.match(html, /<button id="mode-toggle"[^>]+hidden/);
       assert.doesNotMatch(html, /<details|<summary|work-filter|AI-powered creative workflows/);
       assert.match(html, /Selected publications/);
-      assert.match(html, /class="bio-opening">“Why did you change your mind\?” Who said I did\?<\/p><p class="bio">I build datasets/);
+      assert.ok(html.includes('<div class="bio-opening"><p>— <em>When</em> will AI write better than us?</p><p>— You skipped the <em>“if”</em>.</p></div>'));
       assert.match(html, /class="bio"[^]*?datasets[^]*?language models[^]*?implicit meaning[^]*?manipulate their audience[^]*?University of Florence[^]*?FairyMinds[^]*?illustrating personalized children’s books/);
       assert.match(html, /aria-label="Walter Paci, home"/);
       const nav = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));

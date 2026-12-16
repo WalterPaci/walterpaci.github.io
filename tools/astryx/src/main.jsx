@@ -255,7 +255,15 @@ function Ombra({it}) {
             <img src={assets + 'ombra-light.webp'} className="day-photo" width="1122" height="1402" alt="Walter Paci"/>
             <div>
               <p className="role">{it ? 'Linguista computazionale a Firenze' : 'Computational linguist in Florence'}</p>
-              <p className="bio-opening">{it ? '«Perché hai cambiato idea?» Chi ha detto che l’ho cambiata?' : '“Why did you change your mind?” Who said I did?'}</p>
+              <div className="bio-opening">
+                {it ? <>
+                  <p>— <em>Quando</em> l’IA scriverà meglio di noi?</p>
+                  <p>— Hai saltato il <em>«se»</em>.</p>
+                </> : <>
+                  <p>— <em>When</em> will AI write better than us?</p>
+                  <p>— You skipped the <em>“if”</em>.</p>
+                </>}
+              </div>
               <Bio it={it}/>
               <Link href="#work">{it ? 'Pubblicazioni scelte' : 'Selected publications'} <Arrow down/></Link>
             </div>
